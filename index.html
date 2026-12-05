@@ -180,7 +180,7 @@
 
   <section aria-labelledby="updates">
     <h2 id="updates" class="dn-title">Hear about updates</h2>
-    <p class="dn-body secondary">Sideloaded apps don't update themselves. Leave your email and Cooper will write when a big update is ready, and about nothing else. You'll confirm by email first, and every email has an unsubscribe link.</p>
+    <p class="dn-body secondary">Sideloaded apps don't update themselves. Leave your email, and I'll only email you about major updates, once a week at most. You'll confirm by email first, and every email has an unsubscribe link.</p>
     <!-- Kit (kit.com) keeps the list and sends the emails. Without JavaScript this posts
          normally and lands on Kit's page; with it, the script below signs up in place. -->
     <form class="signup" id="signup" action="https://app.kit.com/forms/10287007/subscriptions" method="post">
@@ -276,7 +276,7 @@
 
   // Kit sends people here with ?subscribed after they confirm by email.
   if (new URLSearchParams(location.search).has("subscribed")) {
-    showSignupDone("You're subscribed. Cooper will write when a big update is ready.");
+    showSignupDone("You're subscribed. I'll only email you about major updates, once a week at most.");
     document.getElementById("updates").scrollIntoView();
   }
 
