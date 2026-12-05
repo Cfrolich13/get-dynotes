@@ -109,6 +109,23 @@
   #signup-message:empty { display: none; }
   .signup-done { margin-top: var(--dn-space-lg); padding: var(--dn-space-xl); background: var(--dn-surface); border-radius: var(--dn-radius-container); }
 
+  .qr-open { align-self: flex-start; padding: 0; height: 44px; }
+  .qr-sheet {
+    border: 0; padding: var(--dn-space-x3) var(--dn-space-xxl) var(--dn-space-xxl);
+    width: min(420px, calc(100vw - 16px));
+    border-radius: var(--dn-radius-sheet);
+    background: var(--dn-canvas); color: var(--dn-text-primary);
+    text-align: center;
+  }
+  @media (prefers-color-scheme: dark) { .qr-sheet { background: var(--dn-surface); } }
+  .qr-sheet::backdrop { background: var(--dn-scrim); }
+  .qr-sheet > * + * { margin-top: var(--dn-space-md); }
+  /* Black on white in both modes: some cameras miss a light-on-dark code. Its own white border
+     is the quiet zone, so the corners follow the sheet's concentric rule: 47 - 24 inset ≈ 24. */
+  .qr-code { display: block; width: 100%; max-width: 320px; height: auto; margin-inline: auto; border-radius: var(--dn-radius-container); }
+  .qr-close { width: 100%; margin-top: var(--dn-space-xl); }
+  .qr-sheet .secondary-button { background: var(--dn-surface-pressed); color: var(--dn-text-primary); }
+
   footer { margin-top: var(--dn-space-x6); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -128,7 +145,16 @@
       <h1 class="dn-title-hero">DyNotes</h1>
       <p class="dn-body secondary" style="margin-top: var(--dn-space-sm)">Voice notes, transcribed on your phone.</p>
     </div>
+    <button class="button ghost qr-open" type="button" id="qr-open"><i class="icon-qr-code" aria-hidden="true"></i>Show QR code</button>
   </header>
+
+  <dialog class="qr-sheet" id="qr-sheet" aria-labelledby="qr-title">
+    <h2 class="dn-title" id="qr-title">Open on your phone</h2>
+    <p class="dn-body secondary">Point your phone's camera at the code.</p>
+    <img class="qr-code" src="qr.png" alt="QR code for https://cfrolich13.github.io/get-dynotes/" width="320" height="320">
+    <p class="dn-caption tertiary">https://cfrolich13.github.io/get-dynotes/</p>
+    <form method="dialog"><button class="button secondary-button qr-close" type="submit">Done</button></form>
+  </dialog>
 
   <p class="dn-transcript intro">Tap record and watch your words appear as you speak. Photos, video, and typed notes land in the same timeline, sorted into sessions. Everything is transcribed on the phone itself, so it works in airplane mode and nothing you say is sent anywhere.</p>
 
@@ -279,6 +305,18 @@
     showSignupDone("You're subscribed. I'll only email you about major updates, once a week at most.");
     document.getElementById("updates").scrollIntoView();
   }
+
+  // The QR code, for showing the page on a computer so phones can scan it.
+  const qrSheet = document.getElementById("qr-sheet");
+  document.getElementById("qr-open").addEventListener("click", () => qrSheet.showModal());
+  qrSheet.addEventListener("click", (event) => {
+    // A tap on the dimmed backdrop closes it; the sheet's own padding is also the dialog
+    // element, so compare against its box rather than the event's target.
+    const box = qrSheet.getBoundingClientRect();
+    const outside = event.clientX < box.left || event.clientX > box.right ||
+                    event.clientY < box.top || event.clientY > box.bottom;
+    if (outside) qrSheet.close();
+  });
 
   for (const button of document.querySelectorAll("[data-copy]")) {
     button.addEventListener("click", async () => {
