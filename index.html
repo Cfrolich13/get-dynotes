@@ -109,7 +109,9 @@
   #signup-message:empty { display: none; }
   .signup-done { margin-top: var(--dn-space-lg); padding: var(--dn-space-xl); background: var(--dn-surface); border-radius: var(--dn-radius-container); }
 
-  .qr-open { align-self: flex-start; padding: 0; height: 44px; }
+  .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--dn-space-md); }
+  /* A compact secondary button (44 pt), on the canvas. */
+  .qr-open { height: 44px; padding: 0 var(--dn-space-lg); background: var(--dn-surface); color: var(--dn-text-primary); }
   .qr-sheet {
     border: 0; padding: var(--dn-space-x3) var(--dn-space-xxl) var(--dn-space-xxl);
     width: min(420px, calc(100vw - 16px));
@@ -137,15 +139,17 @@
 <body>
 <main>
   <header>
-    <picture>
-      <source srcset="icon-dark.png" media="(prefers-color-scheme: dark)">
-      <img class="app-icon" src="icon.png" alt="" width="76" height="76">
-    </picture>
+    <div class="header-row">
+      <picture>
+        <source srcset="icon-dark.png" media="(prefers-color-scheme: dark)">
+        <img class="app-icon" src="icon.png" alt="" width="76" height="76">
+      </picture>
+      <button class="button qr-open" type="button" id="qr-open"><i class="icon-qr-code" aria-hidden="true"></i>Show QR code</button>
+    </div>
     <div>
       <h1 class="dn-title-hero">DyNotes</h1>
       <p class="dn-body secondary" style="margin-top: var(--dn-space-sm)">Voice notes, transcribed on your phone.</p>
     </div>
-    <button class="button ghost qr-open" type="button" id="qr-open"><i class="icon-qr-code" aria-hidden="true"></i>Show QR code</button>
   </header>
 
   <dialog class="qr-sheet" id="qr-sheet" aria-labelledby="qr-title">
