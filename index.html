@@ -110,7 +110,10 @@
 <body>
 <main>
   <header>
-    <img class="app-icon" src="icon.png" alt="" width="76" height="76">
+    <picture>
+      <source srcset="icon-dark.png" media="(prefers-color-scheme: dark)">
+      <img class="app-icon" src="icon.png" alt="" width="76" height="76">
+    </picture>
     <div>
       <h1 class="dn-title-hero">DyNotes</h1>
       <p class="dn-body secondary" style="margin-top: var(--dn-space-sm)">Voice notes, transcribed on your phone.</p>
