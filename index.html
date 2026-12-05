@@ -169,7 +169,7 @@
       <div class="card-head">
         <i class="icon-smartphone" aria-hidden="true"></i>
         <h3 class="dn-title-small">iPhone</h3>
-        <span class="dn-caption tertiary">0.1.0 · iOS 17 or later</span>
+        <span class="dn-caption tertiary">0.1.0 · iPhone XS or newer, iOS 17 or later</span>
       </div>
       <p class="dn-body secondary">DyNotes installs through SideStore, signed with your own Apple Account. Setting up SideStore takes 15–30 minutes the first time. After that, adding DyNotes is one tap.</p>
       <div class="buttons">
@@ -180,15 +180,15 @@
         <ol class="dn-body secondary">
           <li>Install SideStore with <a class="inline" href="https://docs.sidestore.io/docs/installation/prerequisites">its official guide</a>. You need a computer once, for about 15 minutes.</li>
           <li>Connect LocalDevVPN, on Wi-Fi.</li>
-          <li>Tap <strong>Add to SideStore</strong> above. If nothing opens, add this source in SideStore's Sources tab with the + button:
+          <li>Tap <strong>Add to SideStore</strong> above. If SideStore opens without adding the source, go back and tap it again. Or add this source in SideStore's Sources tab with the + button:
             <div class="copy-row" style="margin-top: var(--dn-space-sm)">
               <code id="source-url">https://cfrolich13.github.io/get-dynotes/source.json</code>
               <button class="button ghost" type="button" data-copy="source-url" aria-label="Copy the source link"><i class="icon-copy" aria-hidden="true"></i></button>
             </div>
           </li>
-          <li>Install DyNotes from the source, and open it.</li>
+          <li>Install DyNotes from the source. When SideStore asks about app extensions, choose <strong>Keep App Extensions (Use Main Profile)</strong>. Then open DyNotes; its speech model needs about 1 GB of space.</li>
         </ol>
-        <p class="dn-caption tertiary" style="margin-top: var(--dn-space-md)">With a free Apple Account, SideStore re-signs apps every 7 days, over Wi-Fi with LocalDevVPN on. DyNotes uses 1 of your 3 app slots and 2 of your 10 app IDs a week, one for the app and one for its Live Activity. Your notes stay on the phone through updates.</p>
+        <p class="dn-caption tertiary" style="margin-top: var(--dn-space-md)">With a free Apple Account, SideStore re-signs apps every 7 days, over Wi-Fi with LocalDevVPN on. DyNotes uses 1 of your 3 app slots and 1 of your 10 app IDs a week. Your notes stay on the phone through updates. On iPhones from 2019 and earlier (XS, XR, 11, SE 2nd generation), transcripts take longer: about 12 seconds per minute of audio on an iPhone XS, against under a second on newer iPhones.</p>
         <div class="buttons">
           <a class="button secondary-button" href="https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.0/DyNotes-0.1.0.ipa"><i class="icon-download" aria-hidden="true"></i>Download the .ipa (22 MB)</a>
         </div>
