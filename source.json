@@ -3,7 +3,7 @@
   "identifier": "io.github.cfrolich13.get-dynotes",
   "subtitle": "Voice notes, transcribed on your phone.",
   "website": "https://cfrolich13.github.io/get-dynotes",
-  "iconURL": "https://cfrolich13.github.io/get-dynotes/icon.png",
+  "iconURL": "https://cfrolich13.github.io/get-dynotes/icon-square.png",
   "tintColor": "#D83B43",
   "apps": [
     {
@@ -12,7 +12,7 @@
       "developerName": "Cooper Frolich",
       "subtitle": "Voice notes, transcribed on your phone.",
       "localizedDescription": "Tap record and watch your words appear as you speak. Photos, video, and typed notes land in the same timeline, sorted into sessions. Everything is transcribed on the phone itself, so it works in airplane mode and nothing you say is sent anywhere.",
-      "iconURL": "https://cfrolich13.github.io/get-dynotes/icon.png",
+      "iconURL": "https://cfrolich13.github.io/get-dynotes/icon-square.png",
       "tintColor": "#D83B43",
       "category": "utilities",
       "screenshots": [
