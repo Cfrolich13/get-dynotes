@@ -32,6 +32,11 @@
           "height": 1300
         }
       ],
+      "screenshotURLs": [
+        "https://cfrolich13.github.io/get-dynotes/screenshots/1-recording.jpg",
+        "https://cfrolich13.github.io/get-dynotes/screenshots/2-home.jpg",
+        "https://cfrolich13.github.io/get-dynotes/screenshots/3-lock-screen.jpg"
+      ],
       "versions": [
         {
           "version": "0.1.1",
