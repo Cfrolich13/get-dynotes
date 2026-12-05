@@ -1,0 +1,40 @@
+{
+  "name": "DyNotes",
+  "identifier": "io.github.cfrolich13.get-dynotes",
+  "subtitle": "Voice notes, transcribed on your phone.",
+  "website": "https://cfrolich13.github.io/get-dynotes",
+  "iconURL": "https://cfrolich13.github.io/get-dynotes/icon.png",
+  "tintColor": "#D83B43",
+  "apps": [
+    {
+      "name": "DyNotes",
+      "bundleIdentifier": "com.cfrolich.dynotes",
+      "developerName": "Cooper Frolich",
+      "subtitle": "Voice notes, transcribed on your phone.",
+      "localizedDescription": "Tap record and watch your words appear as you speak. Photos, video, and typed notes land in the same timeline, sorted into sessions. Everything is transcribed on the phone itself, so it works in airplane mode and nothing you say is sent anywhere.",
+      "iconURL": "https://cfrolich13.github.io/get-dynotes/icon.png",
+      "tintColor": "#D83B43",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "buildVersion": "1",
+          "date": "2026-12-04",
+          "localizedDescription": "The first beta.",
+          "downloadURL": "https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.0/DyNotes-0.1.0.ipa",
+          "size": 22174395,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "DyNotes uses the camera to record video alongside your voice notes.",
+          "NSMicrophoneUsageDescription": "DyNotes uses the microphone to record your voice notes.",
+          "NSSpeechRecognitionUsageDescription": "DyNotes shows a live transcript while you record. Your speech is recognized on this phone and is never sent anywhere."
+        }
+      }
+    }
+  ],
+  "news": []
+}
