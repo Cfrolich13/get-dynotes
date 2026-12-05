@@ -1,0 +1,183 @@
+/* Shared by index.html and setup.html. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--dn-canvas);
+  color: var(--dn-text-primary);
+  font-family: var(--dn-font-text);
+  text-wrap: pretty;
+}
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(var(--dn-space-x5) + env(safe-area-inset-top)) var(--dn-space-gutter)
+           calc(var(--dn-space-x5) + env(safe-area-inset-bottom));
+}
+h1, h2, h3, p { margin: 0; }
+.secondary { color: var(--dn-text-secondary); }
+.tertiary { color: var(--dn-text-tertiary); }
+
+header { display: flex; flex-direction: column; gap: var(--dn-space-lg); }
+.app-icon { width: 76px; height: 76px; display: block; }
+.intro { margin-top: var(--dn-space-xxl); }
+
+section { margin-top: var(--dn-space-x5); }
+section > h2 { margin-bottom: var(--dn-space-md); }
+
+.card {
+  background: var(--dn-surface);
+  border-radius: var(--dn-radius-container);
+  padding: var(--dn-space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dn-space-md);
+}
+.card + .card { margin-top: var(--dn-space-md); }
+.card-head { display: flex; align-items: center; gap: var(--dn-space-md); }
+.card-head i { font-size: 24px; }
+.card-head .dn-caption { margin-left: auto; text-align: right; }
+.buttons { display: flex; flex-direction: column; gap: var(--dn-space-sm); margin-top: var(--dn-space-xs); }
+
+.button {
+  display: flex; align-items: center; justify-content: center; gap: var(--dn-space-sm);
+  height: 50px; padding: 0 var(--dn-space-xl);
+  border-radius: var(--dn-radius-pill);
+  text-decoration: none;
+  font-family: var(--dn-font-text); font-size: 15px; font-weight: 600; line-height: 1.25;
+  border: 0; cursor: pointer;
+  transition: transform var(--dn-spring-release-duration) var(--dn-spring-release);
+  -webkit-tap-highlight-color: transparent;
+}
+.button i { font-size: 20px; }
+.button:active { transform: scale(var(--dn-press-scale)); transition-duration: 0ms; }
+.primary { background: var(--dn-inverse-background); color: var(--dn-inverse-foreground); }
+/* A secondary button sits on a card, so it takes the surface inside a surface. */
+.card .secondary-button { background: var(--dn-surface-pressed); color: var(--dn-text-primary); }
+.ghost { background: none; color: var(--dn-text-primary); height: 44px; }
+
+details { border-top: 1px solid var(--dn-border); padding-top: var(--dn-space-md); margin-top: var(--dn-space-xs); }
+summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 44px;
+}
+summary::-webkit-details-marker { display: none; }
+summary i { font-size: 20px; transition: transform var(--dn-spring-snappy-duration) var(--dn-spring-snappy); }
+details[open] summary i { transform: rotate(180deg); }
+ol { margin: var(--dn-space-sm) 0 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--dn-space-sm); }
+a.inline { color: inherit; text-underline-offset: 2px; }
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px;
+  background: var(--dn-surface-pressed); border-radius: 6px; padding: 1px 5px;
+  word-break: break-all;
+}
+
+.copy-row { display: flex; align-items: center; gap: var(--dn-space-sm); }
+.copy-row code { flex: 1; padding: var(--dn-space-sm) var(--dn-space-md); border-radius: var(--dn-radius-field); }
+
+.roadmap { display: flex; flex-direction: column; gap: var(--dn-space-xl); }
+.roadmap h3 { margin-bottom: var(--dn-space-xs); }
+.roadmap ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--dn-space-xs); }
+
+.signup { display: flex; flex-direction: column; gap: var(--dn-space-sm); margin-top: var(--dn-space-lg); }
+.field {
+  height: 50px; padding: 0 var(--dn-space-lg);
+  background: var(--dn-surface); color: var(--dn-text-primary);
+  border: 0; border-radius: var(--dn-radius-field);
+  font-size: 16px; /* 16 or more, or iOS zooms the page when the field is tapped */
+  outline: none; -webkit-appearance: none; appearance: none;
+}
+.field::placeholder { color: var(--dn-text-tertiary); }
+.field:focus-visible { background: var(--dn-surface-pressed); }
+/* A secondary button outside a card sits on the canvas, so it takes the plain surface. */
+.signup .secondary-button { background: var(--dn-surface); color: var(--dn-text-primary); margin-top: var(--dn-space-xs); }
+.signup .secondary-button:disabled { color: var(--dn-text-disabled); }
+#signup-message:empty { display: none; }
+.signup-done { margin-top: var(--dn-space-lg); padding: var(--dn-space-xl); background: var(--dn-surface); border-radius: var(--dn-radius-container); }
+
+.header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--dn-space-md); }
+/* A compact secondary button (44 pt), on the canvas. */
+.qr-open { height: 44px; padding: 0 var(--dn-space-lg); background: var(--dn-surface); color: var(--dn-text-primary); }
+.qr-sheet {
+  border: 0; padding: var(--dn-space-x3) var(--dn-space-xxl) var(--dn-space-xxl);
+  width: min(420px, calc(100vw - 16px));
+  border-radius: var(--dn-radius-sheet);
+  background: var(--dn-canvas); color: var(--dn-text-primary);
+  text-align: center;
+}
+@media (prefers-color-scheme: dark) { .qr-sheet { background: var(--dn-surface); } }
+.qr-sheet::backdrop { background: var(--dn-scrim); }
+.qr-sheet > * + * { margin-top: var(--dn-space-md); }
+/* Black on white in both modes: some cameras miss a light-on-dark code. Its own white border
+   is the quiet zone, so the corners follow the sheet's concentric rule: 47 - 24 inset ≈ 24. */
+.qr-code { display: block; width: 100%; max-width: 320px; height: auto; margin-inline: auto; border-radius: var(--dn-radius-container); }
+.qr-close { width: 100%; margin-top: var(--dn-space-xl); }
+.qr-sheet .secondary-button { background: var(--dn-surface-pressed); color: var(--dn-text-primary); }
+
+/* The project video, embedded from YouTube's privacy-enhanced domain. */
+.video {
+  display: block; margin-top: var(--dn-space-xxl);
+  aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: var(--dn-radius-container); background: var(--dn-surface);
+}
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-caption { margin-top: var(--dn-space-sm); }
+
+/* Screenshots: a row that scrolls sideways on a phone, running to the screen's edges;
+   a grid wider than the text column on a computer. */
+.shots {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 46%;
+  gap: var(--dn-space-md);
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin-inline: calc(-1 * var(--dn-space-gutter)); padding-inline: var(--dn-space-gutter);
+  scroll-padding-inline: var(--dn-space-gutter);
+}
+.shots::-webkit-scrollbar { display: none; }
+.shots img {
+  width: 100%; height: auto; display: block; scroll-snap-align: start;
+  border-radius: var(--dn-radius-container); background: var(--dn-surface);
+}
+@media (min-width: 760px) {
+  .shots:not(.narrow) {
+    grid-auto-columns: 1fr; overflow: visible; padding-inline: 0;
+    margin-inline: calc(50% - min(440px, 50vw - var(--dn-space-gutter)));
+  }
+}
+
+.steps h3 { margin-top: var(--dn-space-xl); }
+.steps > p { margin-top: var(--dn-space-sm); }
+.steps ul { margin: var(--dn-space-sm) 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--dn-space-xs); }
+.note { margin-top: var(--dn-space-md); }
+
+/* The setup page. */
+.back { display: inline-flex; align-items: center; gap: var(--dn-space-xs); min-height: 44px; color: var(--dn-text-primary); text-decoration: none; }
+.back i { font-size: 20px; }
+.choices { display: flex; flex-direction: column; gap: var(--dn-space-md); }
+/* A choice is a card that inverts when chosen, as an active icon button does. */
+.choice {
+  display: flex; align-items: center; gap: var(--dn-space-lg);
+  width: 100%; padding: var(--dn-space-xl); text-align: left;
+  background: var(--dn-surface); color: var(--dn-text-primary);
+  border: 0; border-radius: var(--dn-radius-container); cursor: pointer;
+  font: inherit;
+  transition: transform var(--dn-spring-release-duration) var(--dn-spring-release),
+              background-color var(--dn-spring-snappy-duration) var(--dn-spring-snappy),
+              color var(--dn-spring-snappy-duration) var(--dn-spring-snappy);
+  -webkit-tap-highlight-color: transparent;
+}
+.choice:active { transform: scale(var(--dn-press-scale)); transition-duration: 0ms; }
+.choice i { font-size: 28px; }
+.choice .dn-body { color: inherit; }
+.choice[aria-pressed="true"] { background: var(--dn-inverse-background); color: var(--dn-inverse-foreground); }
+.path[hidden] { display: none; }
+/* The setup page's screenshots stay in the text column, at most three across. */
+.shots.narrow { margin-top: var(--dn-space-lg); grid-auto-columns: min(46%, 200px); }
+.path ol { gap: var(--dn-space-md); }
+
+footer { margin-top: var(--dn-space-x6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .button, summary i, .choice { transition: none; }
+  .button:active, .choice:active { transform: none; }
+}

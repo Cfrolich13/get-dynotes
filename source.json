@@ -15,6 +15,23 @@
       "iconURL": "https://cfrolich13.github.io/get-dynotes/icon.png",
       "tintColor": "#D83B43",
       "category": "utilities",
+      "screenshots": [
+        {
+          "imageURL": "https://cfrolich13.github.io/get-dynotes/screenshots/1-recording.jpg",
+          "width": 600,
+          "height": 1300
+        },
+        {
+          "imageURL": "https://cfrolich13.github.io/get-dynotes/screenshots/2-home.jpg",
+          "width": 600,
+          "height": 1300
+        },
+        {
+          "imageURL": "https://cfrolich13.github.io/get-dynotes/screenshots/3-lock-screen.jpg",
+          "width": 600,
+          "height": 1300
+        }
+      ],
       "versions": [
         {
           "version": "0.1.1",

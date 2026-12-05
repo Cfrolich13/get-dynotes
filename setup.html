@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set up SideStore for DyNotes</title>
+<meta name="description" content="How to set up SideStore and install DyNotes on your iPhone.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="design/fonts/fonts.css">
+<link rel="stylesheet" href="design/tokens/tokens.css">
+<link rel="stylesheet" href="design/icons/lucide/lucide.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main class="steps">
+  <a class="back dn-label" href="./"><i class="icon-chevron-left" aria-hidden="true"></i>DyNotes</a>
+
+  <header style="margin-top: var(--dn-space-lg)">
+    <h1 class="dn-title-hero">Set up SideStore</h1>
+    <p class="dn-body secondary">SideStore installs apps that aren't on the App Store, signed with your own Apple Account. You set it up once; after that, DyNotes and its updates install from SideStore on your phone.</p>
+    <p class="dn-caption tertiary">These steps follow <a class="inline" href="https://docs.sidestore.io/docs/installation/prerequisites" target="_blank" rel="noopener">SideStore's official docs</a>, plus what I learned setting it up on my own iPhones. Check the docs to verify any step.</p>
+  </header>
+
+  <section aria-labelledby="how">
+    <h2 id="how" class="dn-title">How are you setting up?</h2>
+    <div class="choices">
+      <button class="choice" type="button" data-path="own" aria-pressed="false" aria-controls="own">
+        <i class="icon-laptop" aria-hidden="true"></i>
+        <span>
+          <span class="dn-title-small" style="display: block">On my own computer</span>
+          <span class="dn-body">Recommended. About 15 minutes, up to 20 if something goes wrong</span>
+        </span>
+      </button>
+      <button class="choice" type="button" data-path="in-person" aria-pressed="false" aria-controls="in-person">
+        <i class="icon-users" aria-hidden="true"></i>
+        <span>
+          <span class="dn-title-small" style="display: block">With Cooper, in person</span>
+          <span class="dn-body">A minute on my Mac, then about 10 minutes on your phone</span>
+        </span>
+      </button>
+      <button class="choice" type="button" data-path="no-computer" aria-pressed="false" aria-controls="no-computer">
+        <i class="icon-smartphone" aria-hidden="true"></i>
+        <span>
+          <span class="dn-title-small" style="display: block">Without a computer</span>
+          <span class="dn-body">iOS 27 or later only. About 30 minutes</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section class="path" id="own" aria-labelledby="own-title">
+    <h2 id="own-title" class="dn-title">On your own computer</h2>
+
+    <h3 class="dn-label">What you need</h3>
+    <ul class="dn-body secondary">
+      <li>A computer, only for one step: a Mac, a Windows PC with iTunes, Linux, or a Chromebook</li>
+      <li>A cable from your iPhone to that computer</li>
+      <li>Wi-Fi. SideStore doesn't work over cellular data.</li>
+      <li>An Apple Account. A free one works. It signs in through iloader and SideStore, which are open source, to sign the apps. If you'd rather not use your main account, make a second free one for this.</li>
+    </ul>
+
+    <h3 class="dn-label">Steps</h3>
+    <ol class="dn-body secondary">
+      <li>On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
+      <li>On your computer, download <a class="inline" href="https://iloader.app" target="_blank" rel="noopener">iloader</a> and open it.</li>
+      <li>Plug your iPhone into the computer, unlock it, tap <strong>Trust</strong>, and enter your passcode.</li>
+      <li>In iloader, sign in with your Apple Account (the email is case-sensitive), choose your iPhone, and choose <strong>LiveContainer + SideStore (Nightly)</strong>. When it's done, unplug. You're finished with the computer.</li>
+      <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap your Apple Account, then <strong>Trust</strong>.</li>
+      <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.</li>
+      <li>Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below.</li>
+    </ol>
+  </section>
+
+  <section class="path" id="in-person" aria-labelledby="in-person-title">
+    <h2 id="in-person-title" class="dn-title">With Cooper, in person</h2>
+    <p class="dn-body secondary">First, about a minute on my Mac: plug in your iPhone, unlock it, and tap <strong>Trust</strong>. My Mac installs SideInstaller, and I AirDrop you a file called <strong>remote-pairing</strong>; save it to Files. Your Apple Account never touches my Mac. Then, on your own:</p>
+
+    <h3 class="dn-label">Steps</h3>
+    <ol class="dn-body secondary">
+      <li>On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
+      <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.</li>
+      <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap the Apple Account there (mine), then <strong>Trust</strong>.</li>
+      <li>Open <strong>SideInstaller</strong>, choose the remote-pairing file from Files, and install <strong>LiveContainer + SideStore (Nightly)</strong>.</li>
+      <li>Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below. Once SideStore works, delete SideInstaller: it's signed with my account and stops opening after 7 days.</li>
+    </ol>
+  </section>
+
+  <section class="path" id="no-computer" aria-labelledby="no-computer-title">
+    <h2 id="no-computer-title" class="dn-title">Without a computer</h2>
+    <p class="dn-body secondary">On iOS 27, an iPhone can pair with itself, so <a class="inline" href="https://sideinstaller.net" target="_blank" rel="noopener">SideInstaller</a> can set up SideStore with no computer. It takes about 30 minutes and has more steps that can go wrong, so if you have a computer, <a class="inline" href="#own" data-choose="own">use it instead</a>. On iOS 26 or earlier, this path needs a computer anyway.</p>
+
+    <h3 class="dn-label">Steps</h3>
+    <ol class="dn-body secondary">
+      <li>On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
+      <li>Open <a class="inline" href="https://sideinstaller.net" target="_blank" rel="noopener">sideinstaller.net</a> in Safari and follow its steps: sign in with your Apple Account, choose <strong>LiveContainer + SideStore (Nightly)</strong>, and tap Install. When it shows a code, type it into the prompt in Settings.</li>
+      <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.</li>
+      <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap your Apple Account, then <strong>Trust</strong>.</li>
+      <li>Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="finish">
+    <h2 id="finish" class="dn-title">Sign in to SideStore</h2>
+    <ol class="dn-body secondary">
+      <li>Check that LocalDevVPN is connected, and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.</li>
+      <li>Sign in with your Apple Account. If sign-in fails with error 503, use <a class="inline" href="#fix-503">the fix below</a>.</li>
+      <li>In SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
+    </ol>
+
+    <h2 id="add" class="dn-title" style="margin-top: var(--dn-space-x5)">Add DyNotes</h2>
+    <ol class="dn-body secondary">
+      <li>With LocalDevVPN connected, tap the button. If SideStore opens without adding DyNotes, come back and tap it again.
+        <div class="buttons">
+          <a class="button primary" href="sidestore://source?url=https%3A%2F%2Fcfrolich13.github.io%2Fget-dynotes%2Fsource.json"><i class="icon-plus" aria-hidden="true"></i>Add to SideStore</a>
+        </div>
+        <p style="margin-top: var(--dn-space-sm)">Or add this source in SideStore's Sources tab with the + button:</p>
+        <div class="copy-row" style="margin-top: var(--dn-space-sm)">
+          <code id="source-url">https://cfrolich13.github.io/get-dynotes/source.json</code>
+          <button class="button ghost" type="button" data-copy="source-url" aria-label="Copy the source link"><i class="icon-copy" aria-hidden="true"></i></button>
+        </div>
+      </li>
+      <li>Install DyNotes. When SideStore asks about app extensions, choose <strong>Keep App Extensions (Use Main Profile)</strong>, so recording shows on the Lock Screen. DyNotes lands on your Home Screen as its own app.</li>
+      <li>Open DyNotes. Its speech model needs about 1 GB of space.</li>
+    </ol>
+
+    <h2 id="refresh" class="dn-title" style="margin-top: var(--dn-space-x5)">Keep it opening</h2>
+    <p class="dn-body secondary">Apps from a free Apple Account stop opening 7 days after they were last signed. A shortcut can refresh them every night: it turns on LocalDevVPN, waits 5 seconds for it to connect, runs SideStore's Refresh All Apps, waits 30 seconds for the refresh to finish, and turns the VPN off.</p>
+    <div class="buttons">
+      <a class="button primary" href="https://www.icloud.com/shortcuts/20ac521cdca74cbc9f5abc5abfc836fd" target="_blank" rel="noopener"><i class="icon-download" aria-hidden="true"></i>Get the shortcut</a>
+    </div>
+
+    <h3 class="dn-label">On iOS 27</h3>
+    <ol class="dn-body secondary">
+      <li>Add the shortcut and open it. The time trigger at the top comes with it but starts off: turn <strong>Automation</strong> on, and pick a time your phone is usually on Wi-Fi and charging. Leave Repeat on Every Day and Notify off.</li>
+      <li>Under Refresh All Apps, keep <strong>Show When Run</strong> off. If it's on, the refresh can't run while your phone is locked overnight.</li>
+      <li>Tap the run button (▶) once yourself, and allow what it asks, so it can run on its own after that.</li>
+    </ol>
+    <div class="shots narrow">
+      <img src="refresh-shots/ios27-shortcut.jpg" alt="On iOS 27: a shortcut with the trigger At 4:45 AM, Time of Day, Every Day, Automation on, Notify off, then Enable LocalDevVPN, Wait 5 seconds, Refresh All Apps with Show When Run off, Wait 30 seconds, Disable LocalDevVPN" width="600" height="1402" loading="lazy">
+    </div>
+
+    <h3 class="dn-label">On iOS 26 or earlier</h3>
+    <ol class="dn-body secondary">
+      <li>Add the shortcut. It comes without its time trigger, which you add as an automation next. Under Refresh All Apps, keep <strong>Show When Run</strong> off, and tap the run button (▶) once yourself to allow what it asks.</li>
+      <li>In the Shortcuts app's Automation tab, tap <strong>+</strong>, then <strong>Time of Day</strong>. Pick a time your phone is usually on Wi-Fi and charging, choose <strong>Daily</strong> and <strong>Run Immediately</strong>, and leave Notify When Run off.</li>
+      <li>Tap Next and choose the shortcut you added.</li>
+    </ol>
+    <div class="shots narrow">
+      <img src="refresh-shots/1-trigger.jpg" alt="The Time of Day screen: 4:45 AM, Daily, Run Immediately, Notify When Run off" width="600" height="1299" loading="lazy">
+      <img src="refresh-shots/2-actions.jpg" alt="The actions: Enable LocalDevVPN, Wait 5 seconds, Refresh All Apps with Show When Run off, Wait 30 seconds, Disable LocalDevVPN" width="600" height="1299" loading="lazy">
+      <img src="refresh-shots/3-automation.jpg" alt="The finished automation: Run Immediately, Notify When Run off, at 4:45 AM daily" width="600" height="1299" loading="lazy">
+    </div>
+    <p class="dn-caption tertiary note">If a refresh seems to fail, open SideStore's My Apps to check: it often worked anyway.</p>
+  </section>
+
+  <section aria-labelledby="problems">
+    <h2 id="problems" class="dn-title">If something goes wrong</h2>
+    <details id="fix-503">
+      <summary class="dn-label">Sign-in fails with error 503<i class="icon-chevron-down" aria-hidden="true"></i></summary>
+      <p class="dn-body secondary">Apple keeps changing how sign-in works, and SideStore's default settings fall behind. In SideStore's Settings:</p>
+      <ol class="dn-body secondary">
+        <li>Turn off On-Device Anisette.</li>
+        <li>Under Anisette servers, choose <strong>SideStore (new)</strong>, and turn off Auto Rotation.</li>
+        <li>Open Anisette Client Config → Remote Server Sync, and tap Save as Overrides.</li>
+        <li>Tap Reset adi.pb, keeping the headers.</li>
+        <li>Sign in again, then tap Refresh All in My Apps.</li>
+      </ol>
+    </details>
+    <details>
+      <summary class="dn-label">Other problems<i class="icon-chevron-down" aria-hidden="true"></i></summary>
+      <ul class="dn-body secondary">
+        <li><strong>An app won't open:</strong> check that Developer Mode is on and that the Apple Account under VPN &amp; Device Management is trusted.</li>
+        <li><strong>Installs or refreshes fail, or error 54:</strong> connect LocalDevVPN, be on Wi-Fi, and turn off any ad or DNS blocker.</li>
+        <li><strong>"Invalid pairing file":</strong> on your own computer, plug in and run iloader again. In person, choose the remote-pairing file again; it's the only kind that works.</li>
+        <li><strong>Out of app slots:</strong> a free account runs 3 sideloaded apps at once, LiveContainer included, and installs 10 different apps a week. Delete one you don't use.</li>
+      </ul>
+      <p class="dn-body secondary">SideStore's <a class="inline" href="https://docs.sidestore.io/docs/troubleshooting/common-issues" target="_blank" rel="noopener">troubleshooting page</a> goes further.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p class="dn-caption tertiary"><a class="inline" href="./">Back to DyNotes</a></p>
+  </footer>
+</main>
+<script>
+  // Show one path at a time once someone chooses. Without JavaScript both stay visible.
+  // The choice is kept in the address (#own, #in-person, or #no-computer), so a link can open on one path.
+  const choices = document.querySelectorAll(".choice");
+  const paths = document.querySelectorAll(".path");
+
+  function choose(path) {
+    for (const choice of choices) choice.setAttribute("aria-pressed", String(choice.dataset.path === path));
+    for (const section of paths) section.hidden = path !== null && section.id !== path;
+  }
+
+  for (const choice of choices) {
+    choice.addEventListener("click", () => {
+      choose(choice.dataset.path);
+      history.replaceState(null, "", `#${choice.dataset.path}`);
+      document.getElementById(choice.dataset.path).scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  // "Use it instead" on the computer-free path switches to the computer path.
+  for (const link of document.querySelectorAll("[data-choose]")) {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      document.querySelector(`.choice[data-path="${link.dataset.choose}"]`).click();
+    });
+  }
+
+  const start = location.hash.slice(1);
+  if ([...choices].some((choice) => choice.dataset.path === start)) choose(start);
+  else for (const section of paths) section.hidden = true;
+
+  // A link to the 503 fix opens it.
+  for (const link of document.querySelectorAll('a[href="#fix-503"]')) {
+    link.addEventListener("click", () => { document.getElementById("fix-503").open = true; });
+  }
+
+  for (const button of document.querySelectorAll("[data-copy]")) {
+    button.addEventListener("click", async () => {
+      const text = document.getElementById(button.dataset.copy).textContent;
+      const icon = button.querySelector("i");
+      try {
+        await navigator.clipboard.writeText(text);
+        icon.className = "icon-check";
+        button.setAttribute("aria-label", "Copied");
+      } catch {
+        icon.className = "icon-x";
+        button.setAttribute("aria-label", "Couldn't copy. Select the link and copy it.");
+      }
+      setTimeout(() => {
+        icon.className = "icon-copy";
+        button.setAttribute("aria-label", "Copy the source link");
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>

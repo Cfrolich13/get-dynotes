@@ -11,130 +11,7 @@
 <link rel="stylesheet" href="design/fonts/fonts.css">
 <link rel="stylesheet" href="design/tokens/tokens.css">
 <link rel="stylesheet" href="design/icons/lucide/lucide.css">
-<style>
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--dn-canvas);
-    color: var(--dn-text-primary);
-    font-family: var(--dn-font-text);
-    text-wrap: pretty;
-  }
-  main {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: calc(var(--dn-space-x5) + env(safe-area-inset-top)) var(--dn-space-gutter)
-             calc(var(--dn-space-x5) + env(safe-area-inset-bottom));
-  }
-  h1, h2, h3, p { margin: 0; }
-  .secondary { color: var(--dn-text-secondary); }
-  .tertiary { color: var(--dn-text-tertiary); }
-
-  header { display: flex; flex-direction: column; gap: var(--dn-space-lg); }
-  .app-icon { width: 76px; height: 76px; display: block; }
-  .intro { margin-top: var(--dn-space-xxl); }
-
-  section { margin-top: var(--dn-space-x5); }
-  section > h2 { margin-bottom: var(--dn-space-md); }
-
-  .card {
-    background: var(--dn-surface);
-    border-radius: var(--dn-radius-container);
-    padding: var(--dn-space-xl);
-    display: flex;
-    flex-direction: column;
-    gap: var(--dn-space-md);
-  }
-  .card + .card { margin-top: var(--dn-space-md); }
-  .card-head { display: flex; align-items: center; gap: var(--dn-space-md); }
-  .card-head i { font-size: 24px; }
-  .card-head .dn-caption { margin-left: auto; text-align: right; }
-  .buttons { display: flex; flex-direction: column; gap: var(--dn-space-sm); margin-top: var(--dn-space-xs); }
-
-  .button {
-    display: flex; align-items: center; justify-content: center; gap: var(--dn-space-sm);
-    height: 50px; padding: 0 var(--dn-space-xl);
-    border-radius: var(--dn-radius-pill);
-    text-decoration: none;
-    font-family: var(--dn-font-text); font-size: 15px; font-weight: 600; line-height: 1.25;
-    border: 0; cursor: pointer;
-    transition: transform var(--dn-spring-release-duration) var(--dn-spring-release);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .button i { font-size: 20px; }
-  .button:active { transform: scale(var(--dn-press-scale)); transition-duration: 0ms; }
-  .primary { background: var(--dn-inverse-background); color: var(--dn-inverse-foreground); }
-  /* A secondary button sits on a card, so it takes the surface inside a surface. */
-  .card .secondary-button { background: var(--dn-surface-pressed); color: var(--dn-text-primary); }
-  .ghost { background: none; color: var(--dn-text-primary); height: 44px; }
-
-  details { border-top: 1px solid var(--dn-border); padding-top: var(--dn-space-md); margin-top: var(--dn-space-xs); }
-  summary {
-    cursor: pointer; list-style: none;
-    display: flex; align-items: center; justify-content: space-between;
-    min-height: 44px;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary i { font-size: 20px; transition: transform var(--dn-spring-snappy-duration) var(--dn-spring-snappy); }
-  details[open] summary i { transform: rotate(180deg); }
-  ol { margin: var(--dn-space-sm) 0 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--dn-space-sm); }
-  a.inline { color: inherit; text-underline-offset: 2px; }
-  code {
-    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px;
-    background: var(--dn-surface-pressed); border-radius: 6px; padding: 1px 5px;
-    word-break: break-all;
-  }
-
-  .copy-row { display: flex; align-items: center; gap: var(--dn-space-sm); }
-  .copy-row code { flex: 1; padding: var(--dn-space-sm) var(--dn-space-md); border-radius: var(--dn-radius-field); }
-
-  .roadmap { display: flex; flex-direction: column; gap: var(--dn-space-xl); }
-  .roadmap h3 { margin-bottom: var(--dn-space-xs); }
-  .roadmap ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--dn-space-xs); }
-
-  .signup { display: flex; flex-direction: column; gap: var(--dn-space-sm); margin-top: var(--dn-space-lg); }
-  .field {
-    height: 50px; padding: 0 var(--dn-space-lg);
-    background: var(--dn-surface); color: var(--dn-text-primary);
-    border: 0; border-radius: var(--dn-radius-field);
-    font-size: 16px; /* 16 or more, or iOS zooms the page when the field is tapped */
-    outline: none; -webkit-appearance: none; appearance: none;
-  }
-  .field::placeholder { color: var(--dn-text-tertiary); }
-  .field:focus-visible { background: var(--dn-surface-pressed); }
-  /* A secondary button outside a card sits on the canvas, so it takes the plain surface. */
-  .signup .secondary-button { background: var(--dn-surface); color: var(--dn-text-primary); margin-top: var(--dn-space-xs); }
-  .signup .secondary-button:disabled { color: var(--dn-text-disabled); }
-  #signup-message:empty { display: none; }
-  .signup-done { margin-top: var(--dn-space-lg); padding: var(--dn-space-xl); background: var(--dn-surface); border-radius: var(--dn-radius-container); }
-
-  .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--dn-space-md); }
-  /* A compact secondary button (44 pt), on the canvas. */
-  .qr-open { height: 44px; padding: 0 var(--dn-space-lg); background: var(--dn-surface); color: var(--dn-text-primary); }
-  .qr-sheet {
-    border: 0; padding: var(--dn-space-x3) var(--dn-space-xxl) var(--dn-space-xxl);
-    width: min(420px, calc(100vw - 16px));
-    border-radius: var(--dn-radius-sheet);
-    background: var(--dn-canvas); color: var(--dn-text-primary);
-    text-align: center;
-  }
-  @media (prefers-color-scheme: dark) { .qr-sheet { background: var(--dn-surface); } }
-  .qr-sheet::backdrop { background: var(--dn-scrim); }
-  .qr-sheet > * + * { margin-top: var(--dn-space-md); }
-  /* Black on white in both modes: some cameras miss a light-on-dark code. Its own white border
-     is the quiet zone, so the corners follow the sheet's concentric rule: 47 - 24 inset ≈ 24. */
-  .qr-code { display: block; width: 100%; max-width: 320px; height: auto; margin-inline: auto; border-radius: var(--dn-radius-container); }
-  .qr-close { width: 100%; margin-top: var(--dn-space-xl); }
-  .qr-sheet .secondary-button { background: var(--dn-surface-pressed); color: var(--dn-text-primary); }
-
-  footer { margin-top: var(--dn-space-x6); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .button, summary i { transition: none; }
-    .button:active { transform: none; }
-  }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <main>
@@ -160,6 +37,12 @@
     <form method="dialog"><button class="button secondary-button qr-close" type="submit">Done</button></form>
   </dialog>
 
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/H6Dr8hDbEy4?playsinline=1&amp;rel=0" title="DyNotes, my CS 124 project video"
+            allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <p class="dn-caption tertiary video-caption">A tour of DyNotes, from my CS 124 project video.</p>
+
   <p class="dn-transcript intro">Tap record and watch your words appear as you speak. Photos, video, and typed notes land in the same timeline, sorted into sessions. Everything is transcribed on the phone itself, so it works in airplane mode and nothing you say is sent anywhere.</p>
 
   <section aria-labelledby="install">
@@ -171,28 +54,12 @@
         <h3 class="dn-title-small">iPhone</h3>
         <span class="dn-caption tertiary">0.1.1 · iPhone XS or newer, iOS 17 or later</span>
       </div>
-      <p class="dn-body secondary">DyNotes installs through SideStore, signed with your own Apple Account. Setting up SideStore takes 15–30 minutes the first time. After that, adding DyNotes is one tap.</p>
+      <p class="dn-body secondary">DyNotes isn't on the App Store. It installs through SideStore, a free app that installs apps signed with your own Apple Account. New to SideStore? Set it up first: about 15 minutes, once.</p>
       <div class="buttons">
-        <a class="button primary" href="sidestore://source?url=https%3A%2F%2Fcfrolich13.github.io%2Fget-dynotes%2Fsource.json"><i class="icon-plus" aria-hidden="true"></i>Add to SideStore</a>
+        <a class="button primary" href="setup.html"><i class="icon-list-checks" aria-hidden="true"></i>Set up SideStore</a>
+        <a class="button secondary-button" href="sidestore://source?url=https%3A%2F%2Fcfrolich13.github.io%2Fget-dynotes%2Fsource.json"><i class="icon-plus" aria-hidden="true"></i>I have SideStore: add DyNotes</a>
       </div>
-      <details>
-        <summary class="dn-label">How to install<i class="icon-chevron-down" aria-hidden="true"></i></summary>
-        <ol class="dn-body secondary">
-          <li>Install SideStore with <a class="inline" href="https://docs.sidestore.io/docs/installation/prerequisites">its official guide</a>. You need a computer once, for about 15 minutes.</li>
-          <li>Connect LocalDevVPN, on Wi-Fi.</li>
-          <li>Tap <strong>Add to SideStore</strong> above. If SideStore opens without adding the source, go back and tap it again. Or add this source in SideStore's Sources tab with the + button:
-            <div class="copy-row" style="margin-top: var(--dn-space-sm)">
-              <code id="source-url">https://cfrolich13.github.io/get-dynotes/source.json</code>
-              <button class="button ghost" type="button" data-copy="source-url" aria-label="Copy the source link"><i class="icon-copy" aria-hidden="true"></i></button>
-            </div>
-          </li>
-          <li>Install DyNotes from the source. When SideStore asks about app extensions, choose <strong>Keep App Extensions (Use Main Profile)</strong>. Then open DyNotes; its speech model needs about 1 GB of space.</li>
-        </ol>
-        <p class="dn-caption tertiary" style="margin-top: var(--dn-space-md)">With a free Apple Account, SideStore re-signs apps every 7 days, over Wi-Fi with LocalDevVPN on. DyNotes uses 1 of your 3 app slots and 1 of your 10 app IDs a week. Your notes stay on the phone through updates. On iPhones from 2019 and earlier (XS, XR, 11, SE 2nd generation), transcripts take longer: about 12 seconds per minute of audio on an iPhone XS, against under a second on newer iPhones.</p>
-        <div class="buttons">
-          <a class="button secondary-button" href="https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.1/DyNotes-0.1.1.ipa"><i class="icon-download" aria-hidden="true"></i>Download the .ipa (22 MB)</a>
-        </div>
-      </details>
+      <p class="dn-caption tertiary">DyNotes uses 1 of SideStore's 3 app slots. Your notes stay on the phone through updates. On iPhones from 2019 and earlier (XS, XR, 11, SE 2nd generation), transcripts take longer: about 12 seconds per minute of audio on an iPhone XS, against under a second on newer iPhones. Or <a class="inline" href="https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.1/DyNotes-0.1.1.ipa">download the .ipa</a> (22 MB).</p>
     </div>
 
     <div class="card">
@@ -204,6 +71,26 @@
       <p class="dn-body secondary">The core of DyNotes: recording with a live transcript, the accurate pass, playback, and typed notes. No video or photos yet, and it has not been tried on a real Android phone. Your phone will ask you to allow installs from your browser.</p>
       <div class="buttons">
         <a class="button secondary-button" href="https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.1/DyNotes-0.1.1.apk"><i class="icon-download" aria-hidden="true"></i>Download the APK (124 MB)</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="screenshots">
+    <h2 id="screenshots" class="dn-title">A look inside</h2>
+    <div class="shots">
+      <img src="screenshots/1-recording.jpg" alt="The recording screen, with the live transcript appearing as you speak" width="600" height="1300" loading="lazy">
+      <img src="screenshots/2-home.jpg" alt="The home screen, with sessions in a grid and the record button at the bottom" width="600" height="1300" loading="lazy">
+      <img src="screenshots/3-lock-screen.jpg" alt="A recording on the Lock Screen as a Live Activity, with its live text, a key moment button, and pause" width="600" height="1300" loading="lazy">
+    </div>
+    <div class="roadmap" style="margin-top: var(--dn-space-xl)">
+      <div>
+        <h3 class="dn-label">In this beta</h3>
+        <ul class="dn-body secondary">
+          <li>A live transcript, replaced by a more accurate one after each pause</li>
+          <li>Video, photos, and typed notes in the same timeline</li>
+          <li>Chapters, key moments, and colors for parts of a recording</li>
+          <li>Recording from the Lock Screen with a Live Activity</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -223,29 +110,50 @@
     </form>
   </section>
 
+  <section aria-labelledby="whats-new">
+    <h2 id="whats-new" class="dn-title">What's new</h2>
+    <div class="roadmap">
+      <div>
+        <h3 class="dn-label">0.1.1 <span class="tertiary">· December 5, 2026</span></h3>
+        <ul class="dn-body secondary">
+          <li>Older iPhones (the XS, XR, 11 series, and SE 2nd generation): transcription no longer crashes DyNotes. Parakeet now runs on the main processor on these phones, slower but within their memory, and a crash while transcribing no longer repeats at every launch.</li>
+          <li>Settings → Model → Runs on chooses where Parakeet runs: the Neural Engine or the main processor. If DyNotes closes while preparing a model on the Neural Engine, it offers to switch at the next launch.</li>
+          <li>A model whose preparing was interrupted no longer shows as on your iPhone.</li>
+          <li>Setup recommends Parakeet Ultra, the most accurate model, and lists it first.</li>
+          <li>Setup asks for the camera, for photos and video clips while you record. It is optional.</li>
+          <li>With Dictation turned off in iOS&#x27;s settings, the recording screen says so and how to turn it on for live text, which comes back within a couple of seconds.</li>
+          <li>Telephone mode, which blanks the screen when you hold the phone to your ear while recording, is now off by default. Turn it on in Settings.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="dn-label">0.1.0 <span class="tertiary">· December 4, 2026</span></h3>
+        <ul class="dn-body secondary">
+          <li>The first beta.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="roadmap">
     <h2 id="roadmap" class="dn-title">What's next</h2>
     <div class="roadmap">
-      <div>
-        <h3 class="dn-label">In this beta</h3>
-        <ul class="dn-body secondary">
-          <li>A live transcript, replaced by a more accurate one after each pause</li>
-          <li>Video, photos, and typed notes in the same timeline</li>
-          <li>Chapters, key moments, and colors for parts of a recording</li>
-          <li>Recording from the Lock Screen with a Live Activity</li>
-        </ul>
-      </div>
       <div>
         <h3 class="dn-label">Next</h3>
         <ul class="dn-body secondary">
           <li>Editing a transcript right on its card</li>
           <li>Projects, search, and filters by color or key moment</li>
           <li>Exports</li>
+          <li>A custom dictionary, for names and words the models miss, like "DyNotes"</li>
+          <li>Rearranging notes and sessions by dragging</li>
         </ul>
       </div>
       <div>
         <h3 class="dn-label">Later</h3>
         <ul class="dn-body secondary">
+          <li>More accurate transcription models, still on the phone</li>
+          <li>Transcript clean-up for filler words and casing, with the original one tap away</li>
+          <li>Audio editing: trim, split, merge, and skip silence</li>
+          <li>A telephone mode that reacts faster at your ear</li>
           <li>Syncing between nearby phones</li>
           <li>A full Android version</li>
         </ul>
@@ -322,24 +230,6 @@
     if (outside) qrSheet.close();
   });
 
-  for (const button of document.querySelectorAll("[data-copy]")) {
-    button.addEventListener("click", async () => {
-      const text = document.getElementById(button.dataset.copy).textContent;
-      const icon = button.querySelector("i");
-      try {
-        await navigator.clipboard.writeText(text);
-        icon.className = "icon-check";
-        button.setAttribute("aria-label", "Copied");
-      } catch {
-        icon.className = "icon-x";
-        button.setAttribute("aria-label", "Couldn't copy. Select the link and copy it.");
-      }
-      setTimeout(() => {
-        icon.className = "icon-copy";
-        button.setAttribute("aria-label", "Copy the source link");
-      }, 2000);
-    });
-  }
 </script>
 </body>
 </html>
