@@ -42,6 +42,16 @@
       ],
       "versions": [
         {
+          "version": "0.1.3",
+          "buildVersion": "4",
+          "date": "2026-12-06T00:38:12Z",
+          "localizedDescription": "- Settings → About shows your version and links to the DyNotes page. Licenses moved there too.\n- Send feedback, in About, starts an email with details about your phone and setup that help fix problems faster. You can remove any of them before sending.",
+          "downloadURL": "https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.3/DyNotes-0.1.3.ipa",
+          "size": 22280045,
+          "sha256": "02d7b4595ee44cd17eefa294a8a6ae2b04beb697f7081ad4e50a0b7aef12fdf0",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.2",
           "buildVersion": "3",
           "date": "2026-12-05T22:41:06Z",
@@ -90,7 +100,7 @@
       "date": "2026-12-05T23:43:00Z",
       "tintColor": "#D83B43",
       "url": "https://cfrolich13.github.io/get-dynotes/",
-      "imageURL": "https://cfrolich13.github.io/get-dynotes/screenshots/1-recording.jpg",
+      "imageURL": "https://cfrolich13.github.io/get-dynotes/news.png",
       "appID": "com.cfrolich.dynotes",
       "notify": false
     }
