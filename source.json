@@ -2,6 +2,7 @@
   "name": "DyNotes",
   "identifier": "io.github.cfrolich13.get-dynotes",
   "subtitle": "Voice notes, transcribed on your phone.",
+  "description": "DyNotes's own source, by Cooper Frolich for CS 124 at the University of Illinois. New versions of DyNotes arrive here first.",
   "website": "https://cfrolich13.github.io/get-dynotes",
   "iconURL": "https://cfrolich13.github.io/get-dynotes/icon-square.png",
   "tintColor": "#D83B43",
@@ -15,6 +16,7 @@
       "iconURL": "https://cfrolich13.github.io/get-dynotes/icon-square.png",
       "tintColor": "#D83B43",
       "category": "utilities",
+      "beta": true,
       "screenshots": [
         {
           "imageURL": "https://cfrolich13.github.io/get-dynotes/screenshots/1-recording.jpg",
@@ -45,6 +47,7 @@
           "localizedDescription": "- An imported video is dated when it was recorded, not when it was imported.\n- Importing into a session scrolls to the new recording.\n- The scroll position doesn't jump when something above it changes, such as a new import or a transcript arriving.\n- Moving a note to another chapter and undoing a move slide the cards into place again rather than snapping.",
           "downloadURL": "https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.2/DyNotes-0.1.2.ipa",
           "size": 22213043,
+          "sha256": "7e67261ca0f4ce642ba7be193d2ad4aa0323484fe6c8e0e9e96afaaf129198d4",
           "minOSVersion": "17.0"
         },
         {
@@ -54,6 +57,7 @@
           "localizedDescription": "- Older iPhones (the XS, XR, 11 series, and SE 2nd generation): transcription no longer crashes DyNotes. Parakeet now runs on the main processor on these phones, slower but within their memory, and a crash while transcribing no longer repeats at every launch.\n- Settings → Model → Runs on chooses where Parakeet runs: the Neural Engine or the main processor. If DyNotes closes while preparing a model on the Neural Engine, it offers to switch at the next launch.\n- A model whose preparing was interrupted no longer shows as on your iPhone.\n- Setup recommends Parakeet Ultra, the most accurate model, and lists it first.\n- Setup asks for the camera, for photos and video clips while you record. It is optional.\n- With Dictation turned off in iOS's settings, the recording screen says so and how to turn it on for live text, which comes back within a couple of seconds.\n- Telephone mode, which blanks the screen when you hold the phone to your ear while recording, is now off by default. Turn it on in Settings.",
           "downloadURL": "https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.1/DyNotes-0.1.1.ipa",
           "size": 22209710,
+          "sha256": "bfffedc1d90d44f4a1e73ba869c918b90bf4d282ef06a7078e2541a15bfbcb2a",
           "minOSVersion": "17.0"
         },
         {
@@ -63,6 +67,7 @@
           "localizedDescription": "- The first beta.",
           "downloadURL": "https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.0/DyNotes-0.1.0.ipa",
           "size": 22174395,
+          "sha256": "2eaa5e236dabb04c8bb38e5ce42dd94420bc9a8b6a666a1ddd4a1118b2e949b2",
           "minOSVersion": "17.0"
         }
       ],
@@ -84,6 +89,7 @@
       "date": "2026-12-05T23:43:00Z",
       "tintColor": "#D83B43",
       "url": "https://cfrolich13.github.io/get-dynotes/",
+      "imageURL": "https://cfrolich13.github.io/get-dynotes/screenshots/1-recording.jpg",
       "appID": "com.cfrolich.dynotes",
       "notify": false
     }
