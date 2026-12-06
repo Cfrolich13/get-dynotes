@@ -5,6 +5,7 @@
   "description": "DyNotes's own source, by Cooper Frolich for CS 124 at the University of Illinois. New versions of DyNotes arrive here first.",
   "website": "https://cfrolich13.github.io/get-dynotes",
   "iconURL": "https://cfrolich13.github.io/get-dynotes/icon-square.png",
+  "headerURL": "https://cfrolich13.github.io/get-dynotes/header.png",
   "tintColor": "#D83B43",
   "apps": [
     {
