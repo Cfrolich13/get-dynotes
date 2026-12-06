@@ -100,7 +100,7 @@
       "date": "2026-12-05T23:43:00Z",
       "tintColor": "#D83B43",
       "url": "https://cfrolich13.github.io/get-dynotes/",
-      "imageURL": "https://cfrolich13.github.io/get-dynotes/news.png",
+      "imageURL": "https://cfrolich13.github.io/get-dynotes/news.png?v={NEWS_VERSION}",
       "appID": "com.cfrolich.dynotes",
       "notify": false
     }
