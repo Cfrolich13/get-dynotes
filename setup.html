@@ -213,6 +213,10 @@
   const shared = document.querySelector(".shared");
   const choiceSection = document.getElementById("how").closest("section");
   const problems = document.getElementById("problems").closest("section");
+  // The guide's four phases (from the outside review), each made of the page's sections.
+  const stages = ["Prepare", "Set up", "Install", "Finish"];
+  const stageOf = { "Before you start": "Prepare", "Set up SideStore": "Set up", "Sign in to SideStore": "Set up",
+                    "Add DyNotes": "Install", "Keep it opening": "Finish", "All set": "Finish" };
   const pathNames = { own: "On your own computer", "in-person": "With Cooper, in person", "no-computer": "Without a computer" };
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -235,11 +239,14 @@
       <button class="button ghost guide-mode" type="button"></button>
     </div>
     <div class="guide-steps">
-      <div class="guide-progress" aria-hidden="true"><span></span></div>
+      <ol class="guide-stages" aria-label="Phases"></ol>
       <h2 class="dn-title-small guide-phase" tabindex="-1"></h2>
       <p class="dn-caption tertiary guide-count"></p>
     </div>`;
   choiceSection.after(bar);
+  const stageList = bar.querySelector(".guide-stages");
+  stageList.innerHTML = stages.map((stage) =>
+    `<li class="stage"><span class="stage-bar"><span></span></span><span class="dn-caption stage-label">${stage}</span></li>`).join("");
 
   const nav = document.createElement("div");
   nav.className = "guide-nav";
@@ -320,16 +327,28 @@
     const screen = screens[index];
     showOnly([document.getElementById(path), shared], screen);
 
-    const phase = screen.dataset.phase || screen.closest("[data-phase]").dataset.phase;
+    const phaseOf = (element) => element.dataset.phase || element.closest("[data-phase]").dataset.phase;
+    const phase = phaseOf(screen);
     bar.querySelector(".guide-phase").textContent = phase;
+    // Progress is counted within the phase, so the whole setup never reads as one long count.
     const last = index === screens.length - 1;
-    bar.querySelector(".guide-count").textContent = last ? "" : `Step ${index + 1} of ${screens.length - 1}`;
-    bar.querySelector(".guide-progress span").style.width = `${(index / (screens.length - 1)) * 100}%`;
+    const stage = stageOf[phase];
+    const inStage = screens.filter((other) => stageOf[phaseOf(other)] === stage && other.dataset.phase !== "All set");
+    const place = inStage.indexOf(screen);
+    bar.querySelector(".guide-count").textContent = last || inStage.length < 2 ? "" : `Step ${place + 1} of ${inStage.length}`;
+    stageList.querySelectorAll(".stage").forEach((item, i) => {
+      const current = stages.indexOf(stage);
+      const done = last || i < current;
+      item.classList.toggle("current", i === current && !last);
+      item.setAttribute("aria-current", String(i === current && !last));
+      item.querySelector(".stage-bar span").style.width = done ? "100%" : i === current ? `${(place / inStage.length) * 100}%` : "0%";
+    });
 
-    // Both sets of shortcut steps show until an iOS is chosen; a path with only one shows it.
+    // Neither set of shortcut steps shows until an iOS is chosen; a path with only one shows it.
     const iosBlocks = [...refreshTimes.querySelectorAll("[data-ios]")].filter((block) => !block.classList.contains("only-off"));
     iosChoice.hidden = iosBlocks.length < 2;
-    for (const block of iosBlocks) block.classList.toggle("ios-off", iosBlocks.length > 1 && state.ios !== null && block.dataset.ios !== state.ios);
+    for (const block of iosBlocks) block.classList.toggle("ios-off", iosBlocks.length > 1 && block.dataset.ios !== state.ios);
+    refreshTimes.querySelector(".note").classList.toggle("ios-off", iosBlocks.length > 1 && state.ios === null);
     for (const button of iosChoice.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.iosChoice === state.ios));
 
     nav.querySelector(".guide-back").hidden = index === 0;
