@@ -181,3 +181,39 @@ footer { margin-top: var(--dn-space-x6); }
   .button, summary i, .choice { transition: none; }
   .button:active, .choice:active { transform: none; }
 }
+
+/* The setup page's guide: one step at a time once a path is chosen (setup.html's script). */
+.guide-only { display: none; }
+.guided .guide-only { display: block; }
+.g-off, .only-off { display: none !important; }
+.guided .ios-off { display: none; }
+[hidden] { display: none !important; }
+.guide-bar { margin-top: var(--dn-space-x3); display: flex; flex-direction: column; gap: var(--dn-space-lg); }
+.guide-row { display: flex; align-items: center; justify-content: space-between; gap: var(--dn-space-md); }
+/* A compact secondary button (44 pt), on the canvas, as the landing page's QR button. */
+.guide-mode { height: 44px; padding: 0 var(--dn-space-lg); background: var(--dn-surface); flex-shrink: 0; }
+.guide-steps { display: flex; flex-direction: column; gap: var(--dn-space-xs); }
+.guide-progress { height: 4px; margin-bottom: var(--dn-space-md); border-radius: var(--dn-radius-pill); background: var(--dn-surface); overflow: hidden; }
+.guide-progress span { display: block; height: 100%; width: 0; background: var(--dn-inverse-background); transition: width var(--dn-spring-snappy-duration) var(--dn-spring-snappy); }
+.guide-phase:focus { outline: none; }
+/* In the guide a step reads as the main text, without the list's numbers. */
+.guided .path, .guided .shared { margin-top: var(--dn-space-lg); }
+.guided ol[data-phase] { list-style: none; padding-left: 0; margin-top: 0; }
+.guided ol[data-phase] > li { font-size: 17px; line-height: 1.55; }
+.guided .path .secondary, .guided .shared .secondary { color: var(--dn-text-primary); }
+.guided [data-screen] h3:first-child { margin-top: 0; }
+.guide-nav { display: flex; gap: var(--dn-space-sm); margin-top: var(--dn-space-xxl); }
+.guide-nav .button { flex: 1; }
+.guide-nav .guide-next { flex: 2; }
+.guide-nav .secondary-button { background: var(--dn-surface); color: var(--dn-text-primary); }
+.ios-choice { margin-bottom: var(--dn-space-xl); }
+.segmented { display: flex; gap: var(--dn-space-sm); margin-top: var(--dn-space-md); }
+.segmented button {
+  flex: 1; height: 44px; border: 0; border-radius: var(--dn-radius-pill); cursor: pointer;
+  background: var(--dn-surface); color: var(--dn-text-primary);
+  font-family: var(--dn-font-text); font-size: 15px; font-weight: 600;
+  transition: background-color var(--dn-spring-snappy-duration) var(--dn-spring-snappy), color var(--dn-spring-snappy-duration) var(--dn-spring-snappy);
+  -webkit-tap-highlight-color: transparent;
+}
+.segmented button[aria-pressed="true"] { background: var(--dn-inverse-background); color: var(--dn-inverse-foreground); }
+@media (prefers-reduced-motion: reduce) { .guide-progress span, .segmented button { transition: none; } }

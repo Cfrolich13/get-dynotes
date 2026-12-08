@@ -53,6 +53,7 @@
   <section class="path" id="own" aria-labelledby="own-title">
     <h2 id="own-title" class="dn-title">On your own computer</h2>
 
+    <div data-screen data-phase="Before you start" data-next="I have these">
     <h3 class="dn-label">What you need</h3>
     <ul class="dn-body secondary">
       <li>A computer, only for one step: a Mac, a Windows PC with iTunes, Linux, or a Chromebook</li>
@@ -60,57 +61,59 @@
       <li>Wi-Fi. SideStore doesn't work over cellular data.</li>
       <li>An Apple Account. A free one works. It signs in through iloader and SideStore, which are open source, to sign the apps. If you'd rather not use your main account, make a second free one for this.</li>
     </ul>
+    </div>
 
     <h3 class="dn-label">Steps</h3>
-    <ol class="dn-body secondary">
+    <ol class="dn-body secondary" data-phase="Set up SideStore">
       <li>On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
       <li>On your computer, download <a class="inline" href="https://iloader.app" target="_blank" rel="noopener">iloader</a> and open it.</li>
       <li>Plug your iPhone into the computer, unlock it, tap <strong>Trust</strong>, and enter your passcode.</li>
       <li>In iloader, sign in with your Apple Account (the email is case-sensitive), choose your iPhone, and choose <strong>LiveContainer + SideStore (Nightly)</strong>. When it's done, unplug. You're finished with the computer.</li>
       <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap your Apple Account, then <strong>Trust</strong>.</li>
       <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.</li>
-      <li>Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below.</li>
+      <li data-guide="skip">Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below.</li>
     </ol>
   </section>
 
   <section class="path" id="in-person" aria-labelledby="in-person-title">
     <h2 id="in-person-title" class="dn-title">With Cooper, in person</h2>
-    <p class="dn-body secondary">First, about a minute on my Mac: plug in your iPhone, unlock it, and tap <strong>Trust</strong>. My Mac installs SideInstaller, and I AirDrop you a file called <strong>remote-pairing</strong>; save it to Files. Your Apple Account never touches my Mac. Then, on your own:</p>
+    <p class="dn-body secondary" data-screen data-phase="Before you start" data-next="Done">First, about a minute on my Mac: plug in your iPhone, unlock it, and tap <strong>Trust</strong>. My Mac installs SideInstaller, and I AirDrop you a file called <strong>remote-pairing</strong>; save it to Files. Your Apple Account never touches my Mac. Then, on your own:</p>
 
     <h3 class="dn-label">Steps</h3>
-    <ol class="dn-body secondary">
+    <ol class="dn-body secondary" data-phase="Set up SideStore">
       <li>On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
       <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.</li>
       <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap the Apple Account there (mine), then <strong>Trust</strong>.</li>
       <li>Open <strong>SideInstaller</strong>, choose the remote-pairing file from Files, and install <strong>LiveContainer + SideStore (Nightly)</strong>.</li>
-      <li>Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below. Once SideStore works, delete SideInstaller: it's signed with my account and stops opening after 7 days.</li>
+      <li data-guide="skip">Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below.</li>
     </ol>
   </section>
 
   <section class="path" id="no-computer" aria-labelledby="no-computer-title">
     <h2 id="no-computer-title" class="dn-title">Without a computer</h2>
-    <p class="dn-body secondary">On iOS 27, an iPhone can pair with itself, so <a class="inline" href="https://sideinstaller.net" target="_blank" rel="noopener">SideInstaller</a> can set up SideStore with no computer. It takes about 30 minutes and has more steps that can go wrong, so if you have a computer, <a class="inline" href="#own" data-choose="own">use it instead</a>. On iOS 26 or earlier, this path needs a computer anyway.</p>
+    <p class="dn-body secondary" data-screen data-phase="Before you start" data-next="Continue">On iOS 27, an iPhone can pair with itself, so <a class="inline" href="https://sideinstaller.net" target="_blank" rel="noopener">SideInstaller</a> can set up SideStore with no computer. It takes about 30 minutes and has more steps that can go wrong, so if you have a computer, <a class="inline" href="#own" data-choose="own">use it instead</a>. On iOS 26 or earlier, this path needs a computer anyway.</p>
 
     <h3 class="dn-label">Steps</h3>
-    <ol class="dn-body secondary">
+    <ol class="dn-body secondary" data-phase="Set up SideStore">
       <li>On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
       <li>Open <a class="inline" href="https://sideinstaller.net" target="_blank" rel="noopener">sideinstaller.net</a> in Safari and follow its steps: sign in with your Apple Account, choose <strong>LiveContainer + SideStore (Nightly)</strong>, and tap Install. When it shows a code, type it into the prompt in Settings.</li>
       <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.</li>
       <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap your Apple Account, then <strong>Trust</strong>.</li>
-      <li>Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below.</li>
+      <li data-guide="skip">Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below.</li>
     </ol>
   </section>
 
-  <section aria-labelledby="finish">
+  <section class="shared" aria-labelledby="finish">
     <h2 id="finish" class="dn-title">Sign in to SideStore</h2>
-    <ol class="dn-body secondary">
+    <ol class="dn-body secondary" data-phase="Sign in to SideStore">
       <li>Check that LocalDevVPN is connected, and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.</li>
       <li>Sign in with your Apple Account. If sign-in fails with error 503, use <a class="inline" href="#fix-503">the fix below</a>.</li>
       <li>In SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
+      <li data-only="in-person">If you set up with me in person, delete SideInstaller now: it's signed with my account and stops opening after 7 days.</li>
     </ol>
 
     <h2 id="add" class="dn-title" style="margin-top: var(--dn-space-x5)">Add DyNotes</h2>
-    <ol class="dn-body secondary">
+    <ol class="dn-body secondary" data-phase="Add DyNotes">
       <li>With LocalDevVPN connected, tap the button. If SideStore opens without adding DyNotes, come back and tap it again.
         <div class="buttons">
           <a class="button primary" href="sidestore://source?url=https%3A%2F%2Fcfrolich13.github.io%2Fget-dynotes%2Fsource.json"><i class="icon-plus" aria-hidden="true"></i>Add to SideStore</a>
@@ -126,11 +129,15 @@
     </ol>
 
     <h2 id="refresh" class="dn-title" style="margin-top: var(--dn-space-x5)">Keep it opening</h2>
+    <div data-screen data-phase="Keep it opening">
     <p class="dn-body secondary">Apps from a free Apple Account stop opening 7 days after they were last signed. A shortcut can refresh them every night: it turns on LocalDevVPN, waits 5 seconds for it to connect, runs SideStore's Refresh All Apps, waits 30 seconds for the refresh to finish, and turns the VPN off.</p>
     <div class="buttons">
       <a class="button primary" href="https://www.icloud.com/shortcuts/20ac521cdca74cbc9f5abc5abfc836fd" target="_blank" rel="noopener"><i class="icon-download" aria-hidden="true"></i>Get the shortcut</a>
     </div>
+    </div>
 
+    <div data-screen data-phase="Keep it opening" class="refresh-times">
+    <div data-ios="27">
     <h3 class="dn-label">On iOS 27</h3>
     <ol class="dn-body secondary">
       <li>Add the shortcut and open it. The time trigger at the top comes with it but starts off: turn <strong>Automation</strong> on, and pick a time your phone is usually on Wi-Fi and charging. Leave Repeat on Every Day and Notify off.</li>
@@ -140,7 +147,9 @@
     <div class="shots narrow">
       <img src="refresh-shots/ios27-shortcut.jpg" alt="On iOS 27: a shortcut with the trigger At 4:45 AM, Time of Day, Every Day, Automation on, Notify off, then Enable LocalDevVPN, Wait 5 seconds, Refresh All Apps with Show When Run off, Wait 30 seconds, Disable LocalDevVPN" width="600" height="1402" loading="lazy">
     </div>
+    </div>
 
+    <div data-ios="26" data-only="own in-person">
     <h3 class="dn-label">On iOS 26 or earlier</h3>
     <ol class="dn-body secondary">
       <li>Add the shortcut. It comes without its time trigger, which you add as an automation next. Under Refresh All Apps, keep <strong>Show When Run</strong> off, and tap the run button (▶) once yourself to allow what it asks.</li>
@@ -152,7 +161,13 @@
       <img src="refresh-shots/2-actions.jpg" alt="The actions: Enable LocalDevVPN, Wait 5 seconds, Refresh All Apps with Show When Run off, Wait 30 seconds, Disable LocalDevVPN" width="600" height="1299" loading="lazy">
       <img src="refresh-shots/3-automation.jpg" alt="The finished automation: Run Immediately, Notify When Run off, at 4:45 AM daily" width="600" height="1299" loading="lazy">
     </div>
+    </div>
     <p class="dn-caption tertiary note">If a refresh seems to fail, open SideStore's My Apps to check: it often worked anyway.</p>
+    </div>
+
+    <div class="guide-only" data-screen data-phase="All set" data-next="Back to DyNotes">
+      <p class="dn-body secondary">DyNotes is on your Home Screen, and the shortcut keeps it opening. If it ever stops opening, connect LocalDevVPN, open SideStore, and tap Refresh All in My Apps.</p>
+    </div>
   </section>
 
   <section aria-labelledby="problems">
@@ -186,34 +201,176 @@
   </footer>
 </main>
 <script>
-  // Show one path at a time once someone chooses. Without JavaScript both stay visible.
-  // The choice is kept in the address (#own, #in-person, or #no-computer), so a link can open on one path.
+  // Without JavaScript every path and step shows, as a plain page. With it, choosing a path
+  // shows one step at a time (the guide), or every step of that path ("All steps").
+  // The guide is built from the steps on this page, so the two views can't drift apart:
+  // a screen is an element marked data-screen, or a step in a list marked data-phase.
+  // data-guide="skip" leaves a step out of the guide; data-only="own in-person" keeps an
+  // element to those paths. Where someone is is saved on the phone, and the path is also
+  // kept in the address (#own, #in-person, or #no-computer), so a link can open on one path.
   const choices = document.querySelectorAll(".choice");
   const paths = document.querySelectorAll(".path");
+  const shared = document.querySelector(".shared");
+  const choiceSection = document.getElementById("how").closest("section");
+  const problems = document.getElementById("problems").closest("section");
+  const pathNames = { own: "On your own computer", "in-person": "With Cooper, in person", "no-computer": "Without a computer" };
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function choose(path) {
+  const storageKey = "dynotes-setup";
+  const state = Object.assign({ path: null, mode: "guide", step: {}, ios: null }, load());
+  function load() {
+    try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch { return {}; }
+  }
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* private browsing: progress isn't kept */ }
+  }
+
+  // The guide's top bar and its Back and Next buttons, added only when JavaScript runs.
+  const bar = document.createElement("div");
+  bar.className = "guide-bar";
+  bar.hidden = true;
+  bar.innerHTML = `
+    <div class="guide-row">
+      <p class="dn-caption tertiary"><span class="guide-path"></span> · <a class="inline" href="#how" data-change>Change</a></p>
+      <button class="button ghost guide-mode" type="button"></button>
+    </div>
+    <div class="guide-steps">
+      <div class="guide-progress" aria-hidden="true"><span></span></div>
+      <h2 class="dn-title-small guide-phase" tabindex="-1"></h2>
+      <p class="dn-caption tertiary guide-count"></p>
+    </div>`;
+  choiceSection.after(bar);
+
+  const nav = document.createElement("div");
+  nav.className = "guide-nav";
+  nav.hidden = true;
+  nav.innerHTML = `
+    <button class="button secondary-button guide-back" type="button"><i class="icon-chevron-left" aria-hidden="true"></i>Back</button>
+    <button class="button primary guide-next" type="button"></button>`;
+  problems.before(nav);
+
+  // Which iPhone software the shortcut's steps are for, chosen in the guide.
+  const refreshTimes = document.querySelector(".refresh-times");
+  const iosChoice = document.createElement("div");
+  iosChoice.className = "ios-choice guide-only";
+  iosChoice.innerHTML = `
+    <p class="dn-body secondary">Which iOS is your iPhone on? Settings → General → About shows it.</p>
+    <div class="segmented">
+      <button type="button" data-ios-choice="27" aria-pressed="false">iOS 27 or later</button>
+      <button type="button" data-ios-choice="26" aria-pressed="false">iOS 26 or earlier</button>
+    </div>`;
+  refreshTimes.prepend(iosChoice);
+  for (const button of iosChoice.querySelectorAll("button")) {
+    button.addEventListener("click", () => { state.ios = button.dataset.iosChoice; save(); render(); });
+  }
+
+  function screensFor(path) {
+    const section = document.getElementById(path);
+    return [section, shared].flatMap((root) => [...root.querySelectorAll("[data-screen], ol[data-phase] > li")])
+      .filter((screen) => screen.dataset.guide !== "skip" && !screen.classList.contains("only-off"));
+  }
+
+  function choose(path, { scroll = true } = {}) {
+    state.path = path;
+    save();
+    history.replaceState(null, "", `#${path}`);
     for (const choice of choices) choice.setAttribute("aria-pressed", String(choice.dataset.path === path));
-    for (const section of paths) section.hidden = path !== null && section.id !== path;
+    for (const section of paths) section.hidden = section.id !== path;
+    for (const element of document.querySelectorAll("[data-only]")) {
+      element.classList.toggle("only-off", !element.dataset.only.split(" ").includes(path));
+    }
+    render();
+    if (scroll) (state.mode === "guide" ? bar : document.getElementById(path)).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
 
-  for (const choice of choices) {
-    choice.addEventListener("click", () => {
-      choose(choice.dataset.path);
-      history.replaceState(null, "", `#${choice.dataset.path}`);
-      document.getElementById(choice.dataset.path).scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+  // Hides everything in the steps except the screen showing and what holds it.
+  function showOnly(roots, screen) {
+    for (const element of document.querySelectorAll(".g-off")) element.classList.remove("g-off");
+    const mark = (element) => {
+      if (element === screen) return;
+      if (!element.contains(screen)) { element.classList.add("g-off"); return; }
+      for (const child of element.children) mark(child);
+    };
+    for (const root of roots) mark(root);
   }
+
+  function render() {
+    const path = state.path;
+    const guided = path !== null && state.mode === "guide";
+    document.body.classList.toggle("guided", guided);
+    bar.hidden = path === null;
+    nav.hidden = !guided;
+    choiceSection.hidden = guided;
+    bar.querySelector(".guide-path").textContent = path ? pathNames[path] : "";
+    bar.querySelector(".guide-mode").textContent = guided ? "All steps" : "One step at a time";
+    bar.querySelector(".guide-steps").hidden = !guided;
+    // With every step showing, the path cards are back above, so the bar names no path.
+    bar.querySelector(".guide-row p").hidden = !guided;
+    if (!guided) {
+      for (const element of document.querySelectorAll(".g-off")) element.classList.remove("g-off");
+      return;
+    }
+
+    const screens = screensFor(path);
+    const index = Math.min(Math.max(state.step[path] || 0, 0), screens.length - 1);
+    const screen = screens[index];
+    showOnly([document.getElementById(path), shared], screen);
+
+    const phase = screen.dataset.phase || screen.closest("[data-phase]").dataset.phase;
+    bar.querySelector(".guide-phase").textContent = phase;
+    const last = index === screens.length - 1;
+    bar.querySelector(".guide-count").textContent = last ? "" : `Step ${index + 1} of ${screens.length - 1}`;
+    bar.querySelector(".guide-progress span").style.width = `${(index / (screens.length - 1)) * 100}%`;
+
+    // Both sets of shortcut steps show until an iOS is chosen; a path with only one shows it.
+    const iosBlocks = [...refreshTimes.querySelectorAll("[data-ios]")].filter((block) => !block.classList.contains("only-off"));
+    iosChoice.hidden = iosBlocks.length < 2;
+    for (const block of iosBlocks) block.classList.toggle("ios-off", iosBlocks.length > 1 && state.ios !== null && block.dataset.ios !== state.ios);
+    for (const button of iosChoice.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.iosChoice === state.ios));
+
+    nav.querySelector(".guide-back").hidden = index === 0;
+    nav.querySelector(".guide-next").textContent = screen.dataset.next || (index === screens.length - 2 ? "Finish" : "Done");
+  }
+
+  function go(change) {
+    state.step[state.path] = (state.step[state.path] || 0) + change;
+    save();
+    render();
+    // Start the new step at its top, and let a screen reader land on its heading.
+    if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    bar.querySelector(".guide-phase").focus({ preventScroll: true });
+  }
+
+  nav.querySelector(".guide-back").addEventListener("click", () => go(-1));
+  nav.querySelector(".guide-next").addEventListener("click", () => {
+    const screens = screensFor(state.path);
+    if ((state.step[state.path] || 0) >= screens.length - 1) location.href = "./";
+    else go(1);
+  });
+  bar.querySelector(".guide-mode").addEventListener("click", () => {
+    state.mode = state.mode === "guide" ? "all" : "guide";
+    save();
+    render();
+  });
+  bar.querySelector("[data-change]").addEventListener("click", (event) => {
+    event.preventDefault();
+    choiceSection.hidden = false;
+    choiceSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  });
+
+  for (const choice of choices) choice.addEventListener("click", () => choose(choice.dataset.path));
 
   // "Use it instead" on the computer-free path switches to the computer path.
   for (const link of document.querySelectorAll("[data-choose]")) {
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      document.querySelector(`.choice[data-path="${link.dataset.choose}"]`).click();
+      choose(link.dataset.choose);
     });
   }
 
-  const start = location.hash.slice(1);
-  if ([...choices].some((choice) => choice.dataset.path === start)) choose(start);
+  const fromAddress = location.hash.slice(1);
+  const start = fromAddress in pathNames ? fromAddress : state.path in pathNames ? state.path : null;
+  if (start) choose(start, { scroll: false });
   else for (const section of paths) section.hidden = true;
 
   // A link to the 503 fix opens it.
