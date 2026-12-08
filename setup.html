@@ -55,11 +55,11 @@
 
     <div data-screen data-phase="Before you start" data-next="I have these">
     <h3 class="dn-label">What you need</h3>
-    <ul class="dn-body secondary">
-      <li>A computer, only for one step: a Mac, a Windows PC with iTunes, Linux, or a Chromebook</li>
-      <li>A cable from your iPhone to that computer</li>
-      <li>Wi-Fi. SideStore doesn't work over cellular data.</li>
-      <li>An Apple Account. A free one works. It signs in through iloader and SideStore, which are open source, to sign the apps. If you'd rather not use your main account, make a second free one for this.</li>
+    <ul class="dn-body secondary checklist">
+      <li><label><input type="checkbox" name="need" value="computer"><span>A computer, only for one step: a Mac, a Windows PC with iTunes, Linux, or a Chromebook</span></label></li>
+      <li><label><input type="checkbox" name="need" value="cable"><span>A cable from your iPhone to that computer</span></label></li>
+      <li><label><input type="checkbox" name="need" value="wifi"><span>Wi-Fi. SideStore doesn't work over cellular data.</span></label></li>
+      <li><label><input type="checkbox" name="need" value="account"><span>An Apple Account. A free one works. It signs in through iloader and SideStore, which are open source, to sign the apps. If you'd rather not use your main account, make a second free one for this.</span></label></li>
     </ul>
     </div>
 
@@ -107,7 +107,19 @@
     <h2 id="finish" class="dn-title">Sign in to SideStore</h2>
     <ol class="dn-body secondary" data-phase="Sign in to SideStore">
       <li data-unlocks="open-app">Check that LocalDevVPN is connected, and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.</li>
-      <li data-unlocks="503">Sign in with your Apple Account. If sign-in fails with error 503, use <a class="inline" href="#fix-503">the fix below</a>.</li>
+      <li data-branch="fix-503">
+        <p>Sign in with your Apple Account. On this build of SideStore, sign-in usually fails at first with error 503, because its default settings are behind Apple's. That's expected, and a few settings fix it.</p>
+        <div class="branch" id="fix-503">
+          <p style="margin-top: var(--dn-space-sm)">If you see error 503, change these settings, then sign in again:</p>
+          <ol class="dn-body secondary" data-phase="Change sign-in settings" data-branch-steps="fix-503">
+            <li>In SideStore's Settings, turn off <strong>On-Device Anisette</strong>.</li>
+            <li>Under Anisette servers, choose <strong>SideStore (new)</strong>, and turn off <strong>Auto Rotation</strong>.</li>
+            <li>Open Anisette Client Config → Remote Server Sync, and tap <strong>Save as Overrides</strong>.</li>
+            <li>Tap <strong>Reset adi.pb</strong>, keeping the headers.</li>
+            <li>Sign in with your Apple Account again.</li>
+          </ol>
+        </div>
+      </li>
       <li data-unlocks="vpn pairing">In SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
       <li data-only="in-person">If you set up with me in person, delete SideInstaller now: it's signed with my account and stops opening after 7 days.</li>
     </ol>
@@ -125,7 +137,7 @@
         </div>
       </li>
       <li data-unlocks="slots">Install DyNotes. When SideStore asks about app extensions, choose <strong>Keep App Extensions (Use Main Profile)</strong>, so recording shows on the Lock Screen. DyNotes lands on your Home Screen as its own app.</li>
-      <li>Open DyNotes. Its speech model needs about 1 GB of space.</li>
+      <li>Open DyNotes and try it out.</li>
     </ol>
 
     <h2 id="refresh" class="dn-title" style="margin-top: var(--dn-space-x5)">Keep it opening</h2>
@@ -176,17 +188,6 @@
       <summary class="dn-label">An app won't open<i class="icon-chevron-down" aria-hidden="true"></i></summary>
       <p class="dn-body secondary">Check that Developer Mode is on, and that the Apple Account under Settings → General → VPN &amp; Device Management is trusted.</p>
     </details>
-    <details id="fix-503" data-help="503">
-      <summary class="dn-label">Sign-in fails with error 503<i class="icon-chevron-down" aria-hidden="true"></i></summary>
-      <p class="dn-body secondary">Apple keeps changing how sign-in works, and SideStore's default settings fall behind. In SideStore's Settings:</p>
-      <ol class="dn-body secondary">
-        <li>Turn off On-Device Anisette.</li>
-        <li>Under Anisette servers, choose <strong>SideStore (new)</strong>, and turn off Auto Rotation.</li>
-        <li>Open Anisette Client Config → Remote Server Sync, and tap Save as Overrides.</li>
-        <li>Tap Reset adi.pb, keeping the headers.</li>
-        <li>Sign in again, then tap Refresh All in My Apps.</li>
-      </ol>
-    </details>
     <details data-help="vpn">
       <summary class="dn-label">Installs or refreshes fail, or error 54<i class="icon-chevron-down" aria-hidden="true"></i></summary>
       <p class="dn-body secondary">Connect LocalDevVPN, be on Wi-Fi, and turn off any ad or DNS blocker.</p>
@@ -222,13 +223,13 @@
   const problems = document.getElementById("problems").closest("section");
   // The guide's four phases (from the outside review), each made of the page's sections.
   const stages = ["Prepare", "Set up", "Install", "Finish"];
-  const stageOf = { "Before you start": "Prepare", "Set up SideStore": "Set up", "Sign in to SideStore": "Set up",
+  const stageOf = { "Before you start": "Prepare", "Set up SideStore": "Set up", "Sign in to SideStore": "Set up", "Change sign-in settings": "Set up",
                     "Add DyNotes": "Install", "Keep it opening": "Finish", "All set": "Finish" };
   const pathNames = { own: "On your own computer", "in-person": "With Cooper, in person", "no-computer": "Without a computer" };
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const storageKey = "dynotes-setup";
-  const state = Object.assign({ path: null, mode: "guide", step: {}, ios: null }, load());
+  const state = Object.assign({ path: null, mode: "guide", step: {}, ios: null, fix503: {}, have: [] }, load());
   function load() {
     try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch { return {}; }
   }
@@ -242,7 +243,7 @@
   bar.hidden = true;
   bar.innerHTML = `
     <div class="guide-row">
-      <p class="dn-caption tertiary"><span class="guide-path"></span> · <a class="inline" href="#how" data-change>Change</a></p>
+      <p class="dn-caption tertiary"><span class="guide-path"></span> · <button class="link-button" type="button" data-restart>Start over</button></p>
       <button class="button ghost guide-mode" type="button"></button>
     </div>
     <div class="guide-steps">
@@ -281,7 +282,37 @@
   function screensFor(path) {
     const section = document.getElementById(path);
     return [section, shared].flatMap((root) => [...root.querySelectorAll("[data-screen], ol[data-phase] > li")])
-      .filter((screen) => screen.dataset.guide !== "skip" && !screen.classList.contains("only-off"));
+      .filter((screen) => screen.dataset.guide !== "skip" && !screen.classList.contains("only-off"))
+      // A branch's steps are part of the guide only once its question is answered that way.
+      .filter((screen) => {
+        const branch = screen.closest("[data-branch-steps]");
+        return !branch || Boolean(state.fix503[path]);
+      });
+  }
+
+  // A step that asks a question (data-branch) answers it with two buttons in place of Done.
+  for (const question of document.querySelectorAll("[data-branch]")) {
+    const answers = document.createElement("div");
+    answers.className = "buttons branch-answers guide-only";
+    answers.innerHTML = `
+      <button class="button secondary-button" type="button" data-took="false">Sign-in worked</button>
+      <button class="button secondary-button" type="button" data-took="true">Not signed in yet</button>`;
+    question.querySelector(".branch").before(answers);
+    for (const answer of answers.querySelectorAll("button")) {
+      answer.addEventListener("click", () => {
+        state.fix503[state.path] = answer.dataset.took === "true";
+        go(1);
+      });
+    }
+  }
+
+  // What you need: ticked items are kept on the phone.
+  for (const box of document.querySelectorAll('input[name="need"]')) {
+    box.checked = state.have.includes(box.value);
+    box.addEventListener("change", () => {
+      state.have = [...document.querySelectorAll('input[name="need"]:checked')].map((checked) => checked.value);
+      save();
+    });
   }
 
   function choose(path, { scroll = true } = {}) {
@@ -334,6 +365,8 @@
     const index = Math.min(Math.max(state.step[path] || 0, 0), screens.length - 1);
     const screen = screens[index];
     showOnly([document.getElementById(path), shared], screen);
+    // On a question's own screen, its branch's steps wait for the answer.
+    for (const branch of screen.querySelectorAll(".branch")) branch.classList.add("g-off");
 
     // Each problem shows from the first step where it could happen, and the section with the first.
     const unlocked = new Set(screens.slice(0, index + 1).flatMap((step) => (step.dataset.unlocks || "").split(" ")));
@@ -366,6 +399,7 @@
 
     nav.querySelector(".guide-back").hidden = index === 0;
     nav.querySelector(".guide-next").textContent = screen.dataset.next || (index === screens.length - 2 ? "Finish" : "Done");
+    nav.querySelector(".guide-next").hidden = "branch" in screen.dataset;
   }
 
   function go(change) {
@@ -388,9 +422,19 @@
     save();
     render();
   });
-  bar.querySelector("[data-change]").addEventListener("click", (event) => {
-    event.preventDefault();
-    choiceSection.hidden = false;
+  // Start over goes back to choosing a path, clearing the place in the steps (not the checklist).
+  bar.querySelector("[data-restart]").addEventListener("click", () => {
+    const started = Object.values(state.step).some((step) => step > 0);
+    if (started && !confirm("Start over? This goes back to choosing how you're setting up, and clears your place in the steps.")) return;
+    state.path = null;
+    state.step = {};
+    state.fix503 = {};
+    save();
+    history.replaceState(null, "", location.pathname);
+    for (const choice of choices) choice.setAttribute("aria-pressed", "false");
+    for (const section of paths) section.hidden = true;
+    for (const element of document.querySelectorAll(".only-off")) element.classList.remove("only-off");
+    render();
     choiceSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
 
@@ -410,11 +454,6 @@
   else {
     for (const section of paths) section.hidden = true;
     render();
-  }
-
-  // A link to the 503 fix opens it.
-  for (const link of document.querySelectorAll('a[href="#fix-503"]')) {
-    link.addEventListener("click", () => { document.getElementById("fix-503").open = true; });
   }
 
   for (const button of document.querySelectorAll("[data-copy]")) {

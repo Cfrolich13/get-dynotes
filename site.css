@@ -224,3 +224,14 @@ footer { margin-top: var(--dn-space-x6); }
 @media (prefers-reduced-motion: reduce) { .stage-bar span, .segmented button { transition: none; } }
 /* The link to SideStore's own troubleshooting closes the list with the same divider as each item. */
 .more-help { border-top: 1px solid var(--dn-border); padding-top: var(--dn-space-md); margin-top: var(--dn-space-xs); }
+/* What you need, as a checklist. */
+.steps ul.checklist { list-style: none; padding-left: 0; gap: var(--dn-space-sm); }
+.checklist label { display: flex; align-items: flex-start; gap: var(--dn-space-md); cursor: pointer; }
+.checklist input {
+  flex-shrink: 0; width: 22px; height: 22px; margin: 1px 0 0;
+  accent-color: var(--dn-inverse-background); cursor: pointer;
+}
+/* A question's answers take the place of Done, alike, since either answer is a normal way on. */
+.guided .branch-answers { display: flex; margin-top: var(--dn-space-lg); }
+.branch-answers .secondary-button { background: var(--dn-surface); color: var(--dn-text-primary); }
+.link-button { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
