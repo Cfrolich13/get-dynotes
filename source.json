@@ -42,6 +42,16 @@
       ],
       "versions": [
         {
+          "version": "0.1.5",
+          "buildVersion": "6",
+          "date": "2026-12-08T17:22:31Z",
+          "localizedDescription": "- The recording screen's corners fit your iPhone's screen on every model.",
+          "downloadURL": "https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.5/DyNotes-0.1.5.ipa",
+          "size": 22362950,
+          "sha256": "df8f9464eecb9994d8486835e3971014a1ceaa1abfd38f3f41a2906ea00c7b14",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.4",
           "buildVersion": "5",
           "date": "2026-12-08T09:00:21Z",
