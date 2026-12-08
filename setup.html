@@ -299,6 +299,8 @@
     const guided = path !== null && state.mode === "guide";
     document.body.classList.toggle("guided", guided);
     bar.hidden = path === null;
+    // The steps every path shares wait for a path, so a first visit shows only the choice.
+    shared.hidden = path === null;
     nav.hidden = !guided;
     choiceSection.hidden = guided;
     bar.querySelector(".guide-path").textContent = path ? pathNames[path] : "";
@@ -371,7 +373,10 @@
   const fromAddress = location.hash.slice(1);
   const start = fromAddress in pathNames ? fromAddress : state.path in pathNames ? state.path : null;
   if (start) choose(start, { scroll: false });
-  else for (const section of paths) section.hidden = true;
+  else {
+    for (const section of paths) section.hidden = true;
+    render();
+  }
 
   // A link to the 503 fix opens it.
   for (const link of document.querySelectorAll('a[href="#fix-503"]')) {
