@@ -299,8 +299,10 @@
     const guided = path !== null && state.mode === "guide";
     document.body.classList.toggle("guided", guided);
     bar.hidden = path === null;
-    // The steps every path shares wait for a path, so a first visit shows only the choice.
+    // The steps every path shares, and what to do if something goes wrong, wait for a path,
+    // so a first visit shows only the choice.
     shared.hidden = path === null;
+    problems.hidden = path === null;
     nav.hidden = !guided;
     choiceSection.hidden = guided;
     bar.querySelector(".guide-path").textContent = path ? pathNames[path] : "";
