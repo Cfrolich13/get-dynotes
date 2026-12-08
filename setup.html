@@ -106,22 +106,23 @@
   <section class="shared" aria-labelledby="finish">
     <h2 id="finish" class="dn-title">Sign in to SideStore</h2>
     <ol class="dn-body secondary" data-phase="Sign in to SideStore">
-      <li data-unlocks="open-app">Check that LocalDevVPN is connected, and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.</li>
+      <li data-phase="Set up SideStore" data-unlocks="open-app">Check that LocalDevVPN is connected, and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.</li>
       <li data-branch="fix-503">
-        <p>Sign in with your Apple Account. On this build of SideStore, sign-in usually fails at first with error 503, because its default settings are behind Apple's. That's expected, and a few settings fix it.</p>
+        <p>Sign in with your Apple Account. On this build of SideStore, sign-in usually fails at first with error 503, because its default settings are behind Apple's. That's expected: the next steps change a few settings so it works. If sign-in works anyway, you'll skip them.</p>
         <div class="branch" id="fix-503">
-          <p style="margin-top: var(--dn-space-sm)">If you see error 503, change these settings, then sign in again:</p>
+          <p style="margin-top: var(--dn-space-sm)">If you see error 503, change these settings in SideStore, then sign in again (from <a class="inline" href="https://docs.sidestore.io/docs/troubleshooting/common-issues#resolution-7" target="_blank" rel="noopener">SideStore's docs</a>):</p>
           <ol class="dn-body secondary" data-phase="Change sign-in settings" data-branch-steps="fix-503">
-            <li>In SideStore's Settings, turn off <strong>On-Device Anisette</strong>.</li>
-            <li>Under Anisette servers, choose <strong>SideStore (new)</strong>, and turn off <strong>Auto Rotation</strong>.</li>
-            <li>Open Anisette Client Config → Remote Server Sync, and tap <strong>Save as Overrides</strong>.</li>
-            <li>Tap <strong>Reset adi.pb</strong>, keeping the headers.</li>
-            <li>Sign in with your Apple Account again.</li>
+            <li>Open SideStore's <strong>Settings</strong> tab. Under User Customizations, turn off <strong>On-Device Anisette</strong>.</li>
+            <li>In Settings, open <strong>Anisette Servers</strong> and select <strong>SideStore (new)</strong>.</li>
+            <li>Still in Anisette Servers, turn off <strong>Enable Auto Rotation</strong>.</li>
+            <li>Go back to Settings → User Customizations → <strong>Anisette Client Config</strong>. Scroll down, tap <strong>Remote Server Sync</strong>, then tap <strong>Save as Overrides</strong>.</li>
+            <li>Back in Settings → User Customizations, tap <strong>Reset adi.pb</strong>, and choose to keep the headers.</li>
+            <li data-unlocks="signin">Sign in with your Apple Account again, like before.</li>
           </ol>
         </div>
       </li>
-      <li data-unlocks="vpn pairing">In SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
-      <li data-only="in-person">If you set up with me in person, delete SideInstaller now: it's signed with my account and stops opening after 7 days.</li>
+      <li data-phase="Add DyNotes" data-unlocks="vpn pairing">In SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
+      <li data-phase="Add DyNotes" data-only="in-person">If you set up with me in person, delete SideInstaller now: it's signed with my account and stops opening after 7 days.</li>
     </ol>
 
     <h2 id="add" class="dn-title" style="margin-top: var(--dn-space-x5)">Add DyNotes</h2>
@@ -188,6 +189,10 @@
       <summary class="dn-label">An app won't open<i class="icon-chevron-down" aria-hidden="true"></i></summary>
       <p class="dn-body secondary">Check that Developer Mode is on, and that the Apple Account under Settings → General → VPN &amp; Device Management is trusted.</p>
     </details>
+    <details data-help="signin">
+      <summary class="dn-label">Sign-in still fails<i class="icon-chevron-down" aria-hidden="true"></i></summary>
+      <p class="dn-body secondary">Do the sign-in settings again with another server: in Settings → Anisette Servers, select <strong>SideStore (Windows ADI)</strong>, <strong>jkcoxson</strong>, <strong>jkcoxson (Windows ADI)</strong>, or <strong>Lill q</strong> in place of SideStore (new).</p>
+    </details>
     <details data-help="vpn">
       <summary class="dn-label">Installs or refreshes fail, or error 54<i class="icon-chevron-down" aria-hidden="true"></i></summary>
       <p class="dn-body secondary">Connect LocalDevVPN, be on Wi-Fi, and turn off any ad or DNS blocker.</p>
@@ -221,9 +226,9 @@
   const shared = document.querySelector(".shared");
   const choiceSection = document.getElementById("how").closest("section");
   const problems = document.getElementById("problems").closest("section");
-  // The guide's four phases (from the outside review), each made of the page's sections.
-  const stages = ["Prepare", "Set up", "Install", "Finish"];
-  const stageOf = { "Before you start": "Prepare", "Set up SideStore": "Set up", "Sign in to SideStore": "Set up", "Change sign-in settings": "Set up",
+  // The guide's five phases (the outside review's four, with Sign in on its own), each made of the page's sections.
+  const stages = ["Prepare", "Set up", "Sign in", "Install", "Finish"];
+  const stageOf = { "Before you start": "Prepare", "Set up SideStore": "Set up", "Sign in to SideStore": "Sign in", "Change sign-in settings": "Sign in",
                     "Add DyNotes": "Install", "Keep it opening": "Finish", "All set": "Finish" };
   const pathNames = { own: "On your own computer", "in-person": "With Cooper, in person", "no-computer": "Without a computer" };
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -282,12 +287,13 @@
   function screensFor(path) {
     const section = document.getElementById(path);
     return [section, shared].flatMap((root) => [...root.querySelectorAll("[data-screen], ol[data-phase] > li")])
-      .filter((screen) => screen.dataset.guide !== "skip" && !screen.classList.contains("only-off"))
-      // A branch's steps are part of the guide only once its question is answered that way.
-      .filter((screen) => {
-        const branch = screen.closest("[data-branch-steps]");
-        return !branch || Boolean(state.fix503[path]);
-      });
+      .filter((screen) => screen.dataset.guide !== "skip" && !screen.classList.contains("only-off"));
+  }
+
+  // A branch's steps always count, sized for the longest way through, so the count never grows;
+  // answering that it worked skips them, which only ever moves someone ahead.
+  function skipped(screen) {
+    return Boolean(screen.closest("[data-branch-steps]")) && state.fix503[state.path] === false;
   }
 
   // A step that asks a question (data-branch) answers it with two buttons in place of Done.
@@ -369,7 +375,7 @@
     for (const branch of screen.querySelectorAll(".branch")) branch.classList.add("g-off");
 
     // Each problem shows from the first step where it could happen, and the section with the first.
-    const unlocked = new Set(screens.slice(0, index + 1).flatMap((step) => (step.dataset.unlocks || "").split(" ")));
+    const unlocked = new Set(screens.slice(0, index + 1).filter((step) => !skipped(step)).flatMap((step) => (step.dataset.unlocks || "").split(" ")));
     for (const help of problems.querySelectorAll("[data-help]")) help.hidden = !unlocked.has(help.dataset.help);
     problems.hidden = !problems.querySelector("[data-help]:not([hidden])");
 
@@ -403,7 +409,10 @@
   }
 
   function go(change) {
-    state.step[state.path] = (state.step[state.path] || 0) + change;
+    const screens = screensFor(state.path);
+    let step = (state.step[state.path] || 0) + change;
+    while (step > 0 && step < screens.length - 1 && skipped(screens[step])) step += change;
+    state.step[state.path] = step;
     save();
     render();
     // Start the new step at its top, and let a screen reader land on its heading.

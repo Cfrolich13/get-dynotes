@@ -193,8 +193,8 @@ footer { margin-top: var(--dn-space-x6); }
 /* A compact secondary button (44 pt), on the canvas, as the landing page's QR button. */
 .guide-mode { height: 44px; padding: 0 var(--dn-space-lg); background: var(--dn-surface); flex-shrink: 0; }
 .guide-steps { display: flex; flex-direction: column; gap: var(--dn-space-xs); }
-/* Four phases, each a short bar with its name under it; the current one's name is bold. */
-.guide-stages { list-style: none; padding: 0; margin: 0 0 var(--dn-space-md); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--dn-space-sm); }
+/* The phases, each a short bar with its name under it; the current one's name is bold. */
+.guide-stages { list-style: none; padding: 0; margin: 0 0 var(--dn-space-md); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--dn-space-sm); }
 .stage { display: flex; flex-direction: column; gap: var(--dn-space-xs); }
 .stage-bar { display: block; height: 4px; border-radius: var(--dn-radius-pill); background: var(--dn-surface); overflow: hidden; }
 .stage-bar span { display: block; height: 100%; width: 0; background: var(--dn-inverse-background); transition: width var(--dn-spring-snappy-duration) var(--dn-spring-snappy); }
