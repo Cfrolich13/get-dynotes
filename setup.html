@@ -114,7 +114,7 @@
           <ol class="dn-body secondary" data-phase="Make a pairing file" data-branch-steps="pairing">
             <li>On your computer, download <a class="inline" href="https://github.com/jkcoxson/idevice_pair#installation" target="_blank" rel="noopener">idevice_pair</a> and open it. Keep your iPhone plugged in and unlocked, and choose it at the top.</li>
             <li>Under Pairing file, choose <strong>Remote pairing</strong> and click <strong>Create</strong>. If your iPhone asks to trust the computer, tap <strong>Trust</strong>.<img class="step-shot wide" src="guide-shots/07-idevice-pair.jpg" alt="idevice_pair with Remote pairing chosen, Create, Save to file…, and Validate showing Works" width="600" height="525" loading="lazy"></li>
-            <li>Click <strong>Save to file…</strong> and save it. Then AirDrop it to your iPhone and save it to Files; on Windows or Linux, send it another way, such as email or iCloud Drive. (Its Send to an app button can say Sent without SideStore finding the file.)</li>
+            <li>Click <strong>Save to file…</strong> and save it. Then AirDrop it to your iPhone and save it to Files. No AirDrop? Drop the file on <a class="inline" href="https://wormhole.app" target="_blank" rel="noopener">wormhole.app</a>, which sends it end-to-end encrypted: scan the QR code it shows with your iPhone, download the file, then delete the link. (Its Send to an app button can say Sent without SideStore finding the file.)</li>
             <li>Back in SideStore, when it asks for a pairing file, choose the file you saved.</li>
           </ol>
         </div>
@@ -190,8 +190,20 @@
     <p class="dn-caption tertiary note">If a refresh seems to fail, open SideStore's My Apps to check: it often worked anyway.</p>
     </div>
 
-    <div class="guide-only" data-screen data-phase="All set" data-next="Back to DyNotes">
-      <p class="dn-body secondary">DyNotes is on your Home Screen, and the shortcut keeps it opening. If it ever stops opening, connect LocalDevVPN, open SideStore, and tap Refresh All in My Apps.</p>
+    <div class="guide-only finish" data-screen data-phase="You did it!" data-next="Back to DyNotes">
+      <p class="dn-title-large">DyNotes is yours.</p>
+      <p class="dn-body secondary">That was a lot of steps, and you got through every one. Open DyNotes, tap record, and say something.</p>
+      <p class="dn-caption tertiary">If it ever stops opening, connect LocalDevVPN, open SideStore, and tap Refresh All in My Apps.</p>
+      <h3 class="dn-label" id="updates">Hear about updates</h3>
+      <p class="dn-body secondary">Sideloaded apps don't update themselves. Leave your email, and I'll only email you about major updates, once a week at most. You'll confirm by email first, and every email has an unsubscribe link.</p>
+      <form class="signup" id="signup" action="https://app.kit.com/forms/10287007/subscriptions" method="post">
+        <label class="dn-label" for="signup-email">Email</label>
+        <input class="field dn-body" id="signup-email" name="email_address" type="email" required
+               autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"
+               placeholder="you@example.com" aria-describedby="signup-message">
+        <button class="button secondary-button" type="submit">Sign up</button>
+        <p class="dn-caption secondary" id="signup-message" role="status"></p>
+      </form>
     </div>
   </section>
 
@@ -226,6 +238,7 @@
   </footer>
 </main>
 <script src="qr.js"></script>
+<script src="signup.js"></script>
 <script>
   // Without JavaScript every path and step shows, as a plain page. With it, choosing a path
   // shows one step at a time (the guide), or every step of that path ("All steps").
@@ -244,7 +257,7 @@
   const stages = ["Prepare", "Set up", "Open", "Sign in", "Install", "Finish"];
   const stageOf = { "Before you start": "Prepare", "Set up SideStore": "Set up", "Open SideStore": "Open", "Make a pairing file": "Open",
                     "Sign in to SideStore": "Sign in", "Change sign-in settings": "Sign in",
-                    "Add DyNotes": "Install", "Keep it opening": "Finish", "All set": "Finish" };
+                    "Add DyNotes": "Install", "Keep it opening": "Finish", "You did it!": "Finish" };
   const pathNames = { own: "On your own computer", "in-person": "With Cooper, in person", "no-computer": "Without a computer" };
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -350,6 +363,10 @@
     <div class="qr-code"></div>
     <form method="dialog"><button class="button secondary-button qr-close" type="submit">Done</button></form>`;
   document.body.append(qrSheet);
+  qrSheet.addEventListener("click", (event) => {
+    const box = qrSheet.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) qrSheet.close();
+  });
   bar.querySelector(".guide-qr").addEventListener("click", () => {
     qrSheet.querySelector(".qr-code").innerHTML = qrSvg(stepAddress(state.path, state.step[state.path] || 0));
     qrSheet.showModal();
@@ -431,7 +448,7 @@
     // Progress is counted within the phase, so the whole setup never reads as one long count.
     const last = index === screens.length - 1;
     const stage = stageOf[phase];
-    const inStage = screens.filter((other) => stageOf[phaseOf(other)] === stage && other.dataset.phase !== "All set");
+    const inStage = screens.filter((other) => stageOf[phaseOf(other)] === stage && other.dataset.phase !== "You did it!");
     const place = inStage.indexOf(screen);
     bar.querySelector(".guide-count").textContent = last || inStage.length < 2 ? "" : `Step ${place + 1} of ${inStage.length}`;
     stageList.querySelectorAll(".stage").forEach((item, i) => {
@@ -467,11 +484,58 @@
     bar.querySelector(".guide-phase").focus({ preventScroll: true });
   }
 
+  // Confetti for reaching the end: the eight category colors falling for about three seconds,
+  // drawn on a canvas over the page that ignores touches. None with Reduce Motion.
+  function confetti() {
+    if (reduceMotion) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "confetti";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.append(canvas);
+    const scale = devicePixelRatio || 1;
+    canvas.width = innerWidth * scale;
+    canvas.height = innerHeight * scale;
+    const context = canvas.getContext("2d");
+    context.scale(scale, scale);
+    const colors = ["red", "orange", "yellow", "green", "teal", "blue", "purple", "pink"]
+      .map((name) => getComputedStyle(document.documentElement).getPropertyValue(`--dn-cat-${name}-solid`).trim());
+    const pieces = Array.from({ length: 140 }, () => ({
+      x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.5,
+      width: 6 + Math.random() * 6, height: 8 + Math.random() * 8,
+      fall: 2.5 + Math.random() * 3, drift: (Math.random() - 0.5) * 1.5,
+      angle: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 0.3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+    }));
+    const started = performance.now();
+    const frame = (now) => {
+      const elapsed = now - started;
+      context.clearRect(0, 0, innerWidth, innerHeight);
+      context.globalAlpha = Math.min(1, Math.max(0, (3600 - elapsed) / 600));
+      for (const piece of pieces) {
+        piece.y += piece.fall;
+        piece.x += piece.drift + Math.sin((elapsed / 300) + piece.angle);
+        piece.angle += piece.spin;
+        context.save();
+        context.translate(piece.x, piece.y);
+        context.rotate(piece.angle);
+        context.fillStyle = piece.color;
+        context.fillRect(-piece.width / 2, -piece.height / 2, piece.width, piece.height * Math.abs(Math.cos(piece.angle)));
+        context.restore();
+      }
+      if (elapsed < 3600) requestAnimationFrame(frame);
+      else canvas.remove();
+    };
+    requestAnimationFrame(frame);
+  }
+
   nav.querySelector(".guide-back").addEventListener("click", () => go(-1));
   nav.querySelector(".guide-next").addEventListener("click", () => {
     const screens = screensFor(state.path);
     if ((state.step[state.path] || 0) >= screens.length - 1) location.href = "./";
-    else go(1);
+    else {
+      go(1);
+      if ((state.step[state.path] || 0) === screens.length - 1) confetti();
+    }
   });
   bar.querySelector(".guide-mode").addEventListener("click", () => {
     state.mode = state.mode === "guide" ? "all" : "guide";

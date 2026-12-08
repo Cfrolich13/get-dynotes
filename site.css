@@ -252,3 +252,8 @@ footer { margin-top: var(--dn-space-x6); }
   /* A little wider on a computer, for a comfortable line length. */
   main.steps { max-width: 640px; }
 }
+/* The guide's last screen, and its confetti. */
+.finish > * + * { margin-top: var(--dn-space-md); }
+.finish h3 { margin-top: var(--dn-space-x3); }
+.finish .signup { margin-top: var(--dn-space-md); }
+.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 10; }
