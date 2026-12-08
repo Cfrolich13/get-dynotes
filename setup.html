@@ -506,8 +506,10 @@
 
   // An address can name a path (#own) or a path and step (#own/12, from a QR code).
   const [fromAddress, stepFromAddress] = location.hash.slice(1).split("/");
-  const start = fromAddress in pathNames ? fromAddress : state.path in pathNames ? state.path : null;
-  if (fromAddress in pathNames && /^\d+$/.test(stepFromAddress || "")) {
+  // Object.hasOwn, not "in", which would also match #constructor and the like.
+  const isPath = (name) => typeof name === "string" && Object.hasOwn(pathNames, name);
+  const start = isPath(fromAddress) ? fromAddress : isPath(state.path) ? state.path : null;
+  if (isPath(fromAddress) && /^\d+$/.test(stepFromAddress || "")) {
     state.step[fromAddress] = Number(stepFromAddress);
     state.mode = "guide";
   }
