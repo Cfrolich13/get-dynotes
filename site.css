@@ -222,3 +222,5 @@ footer { margin-top: var(--dn-space-x6); }
 }
 .segmented button[aria-pressed="true"] { background: var(--dn-inverse-background); color: var(--dn-inverse-foreground); }
 @media (prefers-reduced-motion: reduce) { .stage-bar span, .segmented button { transition: none; } }
+/* The link to SideStore's own troubleshooting closes the list with the same divider as each item. */
+.more-help { border-top: 1px solid var(--dn-border); padding-top: var(--dn-space-md); margin-top: var(--dn-space-xs); }

@@ -65,9 +65,9 @@
 
     <h3 class="dn-label">Steps</h3>
     <ol class="dn-body secondary" data-phase="Set up SideStore">
-      <li>On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
-      <li>On your computer, download <a class="inline" href="https://iloader.app" target="_blank" rel="noopener">iloader</a> and open it.</li>
-      <li>Plug your iPhone into the computer, unlock it, tap <strong>Trust</strong>, and enter your passcode.</li>
+      <li data-phase="Before you start">On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
+      <li data-phase="Before you start">On your computer, download <a class="inline" href="https://iloader.app" target="_blank" rel="noopener">iloader</a> and open it.</li>
+      <li data-phase="Before you start">Plug your iPhone into the computer, unlock it, tap <strong>Trust</strong>, and enter your passcode.</li>
       <li>In iloader, sign in with your Apple Account (the email is case-sensitive), choose your iPhone, and choose <strong>LiveContainer + SideStore (Nightly)</strong>. When it's done, unplug. You're finished with the computer.</li>
       <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap your Apple Account, then <strong>Trust</strong>.</li>
       <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.</li>
@@ -81,10 +81,10 @@
 
     <h3 class="dn-label">Steps</h3>
     <ol class="dn-body secondary" data-phase="Set up SideStore">
-      <li>On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
+      <li data-phase="Before you start">On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
       <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.</li>
       <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap the Apple Account there (mine), then <strong>Trust</strong>.</li>
-      <li>Open <strong>SideInstaller</strong>, choose the remote-pairing file from Files, and install <strong>LiveContainer + SideStore (Nightly)</strong>.</li>
+      <li data-unlocks="open-app vpn pairing">Open <strong>SideInstaller</strong>, choose the remote-pairing file from Files, and install <strong>LiveContainer + SideStore (Nightly)</strong>.</li>
       <li data-guide="skip">Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below.</li>
     </ol>
   </section>
@@ -95,8 +95,8 @@
 
     <h3 class="dn-label">Steps</h3>
     <ol class="dn-body secondary" data-phase="Set up SideStore">
-      <li>On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
-      <li>Open <a class="inline" href="https://sideinstaller.net" target="_blank" rel="noopener">sideinstaller.net</a> in Safari and follow its steps: sign in with your Apple Account, choose <strong>LiveContainer + SideStore (Nightly)</strong>, and tap Install. When it shows a code, type it into the prompt in Settings.</li>
+      <li data-phase="Before you start">On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/localdevvpn/id6755608044" target="_blank" rel="noopener">LocalDevVPN</a> from the App Store. Open it and tap <strong>Connect</strong>, and allow the VPN if it asks. It stays on the phone and sends nothing out; SideStore needs it to install apps.</li>
+      <li data-unlocks="vpn">Open <a class="inline" href="https://sideinstaller.net" target="_blank" rel="noopener">sideinstaller.net</a> in Safari and follow its steps: sign in with your Apple Account, choose <strong>LiveContainer + SideStore (Nightly)</strong>, and tap Install. When it shows a code, type it into the prompt in Settings.</li>
       <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.</li>
       <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap your Apple Account, then <strong>Trust</strong>.</li>
       <li data-guide="skip">Continue with <a class="inline" href="#finish">Sign in to SideStore</a>, below.</li>
@@ -106,9 +106,9 @@
   <section class="shared" aria-labelledby="finish">
     <h2 id="finish" class="dn-title">Sign in to SideStore</h2>
     <ol class="dn-body secondary" data-phase="Sign in to SideStore">
-      <li>Check that LocalDevVPN is connected, and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.</li>
-      <li>Sign in with your Apple Account. If sign-in fails with error 503, use <a class="inline" href="#fix-503">the fix below</a>.</li>
-      <li>In SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
+      <li data-unlocks="open-app">Check that LocalDevVPN is connected, and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.</li>
+      <li data-unlocks="503">Sign in with your Apple Account. If sign-in fails with error 503, use <a class="inline" href="#fix-503">the fix below</a>.</li>
+      <li data-unlocks="vpn pairing">In SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
       <li data-only="in-person">If you set up with me in person, delete SideInstaller now: it's signed with my account and stops opening after 7 days.</li>
     </ol>
 
@@ -124,7 +124,7 @@
           <button class="button ghost" type="button" data-copy="source-url" aria-label="Copy the source link"><i class="icon-copy" aria-hidden="true"></i></button>
         </div>
       </li>
-      <li>Install DyNotes. When SideStore asks about app extensions, choose <strong>Keep App Extensions (Use Main Profile)</strong>, so recording shows on the Lock Screen. DyNotes lands on your Home Screen as its own app.</li>
+      <li data-unlocks="slots">Install DyNotes. When SideStore asks about app extensions, choose <strong>Keep App Extensions (Use Main Profile)</strong>, so recording shows on the Lock Screen. DyNotes lands on your Home Screen as its own app.</li>
       <li>Open DyNotes. Its speech model needs about 1 GB of space.</li>
     </ol>
 
@@ -172,7 +172,11 @@
 
   <section aria-labelledby="problems">
     <h2 id="problems" class="dn-title">If something goes wrong</h2>
-    <details id="fix-503">
+    <details data-help="open-app">
+      <summary class="dn-label">An app won't open<i class="icon-chevron-down" aria-hidden="true"></i></summary>
+      <p class="dn-body secondary">Check that Developer Mode is on, and that the Apple Account under Settings → General → VPN &amp; Device Management is trusted.</p>
+    </details>
+    <details id="fix-503" data-help="503">
       <summary class="dn-label">Sign-in fails with error 503<i class="icon-chevron-down" aria-hidden="true"></i></summary>
       <p class="dn-body secondary">Apple keeps changing how sign-in works, and SideStore's default settings fall behind. In SideStore's Settings:</p>
       <ol class="dn-body secondary">
@@ -183,16 +187,19 @@
         <li>Sign in again, then tap Refresh All in My Apps.</li>
       </ol>
     </details>
-    <details>
-      <summary class="dn-label">Other problems<i class="icon-chevron-down" aria-hidden="true"></i></summary>
-      <ul class="dn-body secondary">
-        <li><strong>An app won't open:</strong> check that Developer Mode is on and that the Apple Account under VPN &amp; Device Management is trusted.</li>
-        <li><strong>Installs or refreshes fail, or error 54:</strong> connect LocalDevVPN, be on Wi-Fi, and turn off any ad or DNS blocker.</li>
-        <li><strong>"Invalid pairing file":</strong> on your own computer, plug in and run iloader again. In person, choose the remote-pairing file again; it's the only kind that works.</li>
-        <li><strong>Out of app slots:</strong> a free account runs 3 sideloaded apps at once, LiveContainer included, and installs 10 different apps a week. Delete one you don't use.</li>
-      </ul>
-      <p class="dn-body secondary">SideStore's <a class="inline" href="https://docs.sidestore.io/docs/troubleshooting/common-issues" target="_blank" rel="noopener">troubleshooting page</a> goes further.</p>
+    <details data-help="vpn">
+      <summary class="dn-label">Installs or refreshes fail, or error 54<i class="icon-chevron-down" aria-hidden="true"></i></summary>
+      <p class="dn-body secondary">Connect LocalDevVPN, be on Wi-Fi, and turn off any ad or DNS blocker.</p>
     </details>
+    <details data-help="pairing">
+      <summary class="dn-label">“Invalid pairing file”<i class="icon-chevron-down" aria-hidden="true"></i></summary>
+      <p class="dn-body secondary">On your own computer, plug in and run iloader again. In person, choose the remote-pairing file again; it's the only kind that works.</p>
+    </details>
+    <details data-help="slots">
+      <summary class="dn-label">Out of app slots<i class="icon-chevron-down" aria-hidden="true"></i></summary>
+      <p class="dn-body secondary">A free account runs 3 sideloaded apps at once, LiveContainer included, and installs 10 different apps a week. Delete one you don't use.</p>
+    </details>
+    <p class="dn-body secondary more-help">SideStore's <a class="inline" href="https://docs.sidestore.io/docs/troubleshooting/common-issues" target="_blank" rel="noopener">troubleshooting page</a> goes further.</p>
   </section>
 
   <footer>
@@ -310,6 +317,7 @@
     // so a first visit shows only the choice.
     shared.hidden = path === null;
     problems.hidden = path === null;
+    for (const help of problems.querySelectorAll("[data-help]")) help.hidden = false;
     nav.hidden = !guided;
     choiceSection.hidden = guided;
     bar.querySelector(".guide-path").textContent = path ? pathNames[path] : "";
@@ -326,6 +334,11 @@
     const index = Math.min(Math.max(state.step[path] || 0, 0), screens.length - 1);
     const screen = screens[index];
     showOnly([document.getElementById(path), shared], screen);
+
+    // Each problem shows from the first step where it could happen, and the section with the first.
+    const unlocked = new Set(screens.slice(0, index + 1).flatMap((step) => (step.dataset.unlocks || "").split(" ")));
+    for (const help of problems.querySelectorAll("[data-help]")) help.hidden = !unlocked.has(help.dataset.help);
+    problems.hidden = !problems.querySelector("[data-help]:not([hidden])");
 
     const phaseOf = (element) => element.dataset.phase || element.closest("[data-phase]").dataset.phase;
     const phase = phaseOf(screen);
