@@ -48,7 +48,7 @@
           "localizedDescription": "- Photos and video clips open fullscreen the same way, growing out of the timeline, and show in the recording screen as you take them.\n- Live text is clearly marked until DyNotes improves it, and the improved text settles in without jumping.\n- Fewer transcription mistakes with Parakeet Ultra, v3, and Redux (Settings → Model → Accuracy → Extra context, on by default).\n- Share on a recording shares its audio.\n- Turning your phone while recording, and letting go of the record button, feel smoother.\n- Fixes for a crash when recording right after watching a clip, a false \"couldn't play\" notice, and a few visual glitches.",
           "downloadURL": "https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.4/DyNotes-0.1.4.ipa",
           "size": 22379462,
-          "sha256": "896cd3afa2b7f662a6740908f169a3d0f8c7f0b07e56229f6f1d874167af000b",
+          "sha256": "0dd57f7da5bbe781cfedbf884e442650709a0c0e5aa5a9e2363f13b31938459a",
           "minOSVersion": "17.0"
         },
         {
