@@ -235,3 +235,20 @@ footer { margin-top: var(--dn-space-x6); }
 .guided .branch-answers { display: flex; margin-top: var(--dn-space-lg); }
 .branch-answers .secondary-button { background: var(--dn-surface); color: var(--dn-text-primary); }
 .link-button { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+/* A step's screenshots: phone ones at about a phone's width, computer windows across the column. */
+.step-shot { display: block; width: 100%; max-width: 280px; height: auto; margin-top: var(--dn-space-md); border-radius: 16px; background: var(--dn-surface); }
+.step-shot.wide { max-width: 100%; border-radius: 12px; }
+.step-shots { display: flex; gap: var(--dn-space-sm); margin-top: var(--dn-space-md); }
+.step-shots .step-shot { flex: 1; min-width: 0; max-width: 220px; margin-top: 0; }
+/* Show QR code, and a step's code in place: for following along on a computer, so on wide screens only. */
+.guide-actions { display: flex; gap: var(--dn-space-sm); flex-shrink: 0; }
+.qr-sheet .qr-code { overflow: hidden; }
+.qr-code svg, .here-qr svg { display: block; width: 100%; height: auto; }
+.here-qr { display: none; align-items: center; gap: var(--dn-space-lg); margin-top: var(--dn-space-lg); }
+.here-qr svg { width: 140px; flex-shrink: 0; border-radius: 12px; }
+@media (max-width: 759px) { .guide-qr { display: none; } }
+@media (min-width: 760px) {
+  .guided .here-qr:not(:empty) { display: flex; }
+  /* A little wider on a computer, for a comfortable line length. */
+  main.steps { max-width: 640px; }
+}
