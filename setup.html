@@ -153,7 +153,7 @@
           </ol>
         </div>
       </li>
-      <li data-phase="Add DyNotes">In SideStore's Settings tab, open <strong>Connection Config</strong>. Under User Configuration, set <strong>Device IP</strong> to <code>10.7.0.1</code> and save, leaving RemotePair Port empty. sing-box sends more of your traffic through its tunnel than LocalDevVPN did, and without this SideStore can guess the wrong address and fail with error 54.</li>
+      <li data-phase="Add DyNotes">In SideStore's Settings tab, open <strong>Connection Config</strong>. Under User Configuration, set <strong>Device IP</strong> to <code>10.7.0.1</code>, leave RemotePair Port empty, and tap <strong>Confirm</strong> in the top right. Active should say Yes. sing-box sends more of your traffic through its tunnel than LocalDevVPN did, and without this SideStore can guess the wrong address and fail with error 54.<img class="step-shot" src="guide-shots/13-connection-config.jpg" alt="SideStore's Connection Config, with Device IP 10.7.0.1 under User Configuration, Active Yes, and Confirm in the top right" width="600" height="1298" loading="lazy"></li>
       <li data-phase="Add DyNotes" data-unlocks="vpn pairing">With sing-box on, in SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
       <li data-phase="Add DyNotes" data-only="in-person">If you set up with me in person, delete SideInstaller now: it's signed with my account and stops opening after 7 days.</li>
     </ol>
@@ -177,10 +177,9 @@
 
     <h2 id="refresh" class="dn-title" style="margin-top: var(--dn-space-x5)">Keep it opening</h2>
     <div data-screen data-phase="Keep it opening">
-    <p class="dn-body secondary">Apps from a free Apple Account stop opening 7 days after they were last signed. A shortcut can refresh them every night: it turns on LocalDevVPN, waits 5 seconds for it to connect, runs SideStore's Refresh All Apps, waits 30 seconds for the refresh to finish, and turns the VPN off.</p>
-    <p class="dn-body secondary"><strong>This shortcut still uses LocalDevVPN,</strong> and a version for sing-box is on its way. Until then, refresh by hand at least once a week: turn on sing-box, open SideStore, and tap Refresh All in My Apps.</p>
+    <p class="dn-body secondary">Apps from a free Apple Account stop opening 7 days after they were last signed. A shortcut can refresh them every night: it turns on sing-box with the Loopback profile, waits 5 seconds for it to connect, runs SideStore's Refresh All Apps, waits 30 seconds for the refresh to finish, and turns sing-box off.</p>
     <div class="buttons">
-      <a class="button primary" href="https://www.icloud.com/shortcuts/20ac521cdca74cbc9f5abc5abfc836fd" target="_blank" rel="noopener"><i class="icon-download" aria-hidden="true"></i>Get the shortcut</a>
+      <a class="button primary" href="https://www.icloud.com/shortcuts/51b78e3a942d410595815a6113f48825" target="_blank" rel="noopener"><i class="icon-download" aria-hidden="true"></i>Get the shortcut</a>
     </div>
     </div>
 
