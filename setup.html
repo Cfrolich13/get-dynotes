@@ -147,7 +147,7 @@
           <ol class="dn-body secondary" data-phase="Change sign-in settings" data-branch-steps="signin">
             <li>In SideStore's Settings tab, open <strong>User Customizations</strong> and turn off <strong>On-Device Anisette</strong>.<img class="step-shot" src="guide-shots/08-user-customizations.jpg" alt="User Customizations, with On-Device Anisette off, Anisette Client Configuration, and Reset adi.pb" width="600" height="691" loading="lazy"></li>
             <li>Go back to Settings, open <strong>Anisette Servers</strong>, and select <strong>SideStore (New)</strong>. Then, at the bottom of the same screen, turn off <strong>Enable Auto Rotation</strong>.<div class="step-shots"><img class="step-shot" src="guide-shots/09-anisette-servers.jpg" alt="Anisette Servers, with SideStore (New) checked" width="600" height="887" loading="lazy"><img class="step-shot" src="guide-shots/10-auto-rotation.jpg" alt="The bottom of Anisette Servers, with Enable Auto Rotation off" width="600" height="756" loading="lazy"></div></li>
-            <li>Go back to Settings, open <strong>User Customizations</strong>, then <strong>Anisette Client Configuration</strong>. Under Remote Server Sync, tap <strong>Fetch</strong>, then tap <strong>Save as Overrides</strong>.<img class="step-shot" src="guide-shots/11-remote-server-sync.jpg" alt="Remote Server Sync, with Fetch marked 1 and Save as Overrides marked 2" width="600" height="690" loading="lazy"></li>
+            <li>Go back to Settings, open <strong>User Customizations</strong>, then <strong>Anisette Client Configuration</strong>. Under Remote Server Sync, tap <strong>Fetch</strong>, then tap <strong>Save as Overrides</strong>. If Fetch fails with error -1001, SideStore's server isn't answering: go back to Anisette Servers, select <strong>jkcoxson</strong> instead, and Fetch again.<img class="step-shot" src="guide-shots/11-remote-server-sync.jpg" alt="Remote Server Sync, with Fetch marked 1 and Save as Overrides marked 2" width="600" height="690" loading="lazy"></li>
             <li>Go back to User Customizations and tap <strong>Reset adi.pb</strong>. Leave <strong>Keep header customizations</strong> checked, and tap <strong>Reset &amp; Sign Out</strong>.<img class="step-shot" src="guide-shots/12-reset-adi.jpg" alt="The Reset adi.pb prompt, with Keep header customizations checked, Reset &amp; Sign Out, and Cancel" width="600" height="595" loading="lazy"></li>
             <li data-unlocks="signin">Go back to the main Settings screen, and sign in with your Apple Account at the top again.</li>
           </ol>
@@ -237,7 +237,7 @@
     </details>
     <details data-help="signin">
       <summary class="dn-label">Sign-in still fails<i class="icon-chevron-down" aria-hidden="true"></i></summary>
-      <p class="dn-body secondary">Do the sign-in settings again with another server: in Settings → Anisette Servers, select <strong>SideStore (Windows ADI)</strong>, <strong>jkcoxson</strong>, <strong>jkcoxson (Windows ADI)</strong>, or <strong>Lill q</strong> in place of SideStore (New).</p>
+      <p class="dn-body secondary">Do the sign-in settings again with another server: in Settings → Anisette Servers, select <strong>jkcoxson</strong>, <strong>jkcoxson (Windows ADI)</strong>, or <strong>Lill q</strong> in place of SideStore (New).</p>
     </details>
     <details data-help="vpn">
       <summary class="dn-label">Installs or refreshes fail, or error 54<i class="icon-chevron-down" aria-hidden="true"></i></summary>
