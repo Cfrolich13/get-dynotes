@@ -42,6 +42,16 @@
       ],
       "versions": [
         {
+          "version": "0.1.6",
+          "buildVersion": "7",
+          "date": "2026-12-12T05:08:06Z",
+          "localizedDescription": "- Fixed a bug where playback occasionally failed after ending a recording.",
+          "downloadURL": "https://github.com/Cfrolich13/get-dynotes/releases/download/v0.1.6/DyNotes-0.1.6.ipa",
+          "size": 22379514,
+          "sha256": "74c3f32cb021f42e8094fe9f92d5da834d46b7f15c2421a713e882d916bab3c8",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.5",
           "buildVersion": "6",
           "date": "2026-12-08T17:22:31Z",
