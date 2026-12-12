@@ -238,7 +238,7 @@ footer { margin-top: var(--dn-space-x6); }
 /* A step's screenshots: phone ones at about a phone's width, computer windows across the column. */
 .step-shot { display: block; width: 100%; max-width: 280px; height: auto; margin-top: var(--dn-space-md); border-radius: 16px; background: var(--dn-surface); }
 .step-shot.wide { max-width: 100%; border-radius: 12px; }
-.step-shots { display: flex; gap: var(--dn-space-sm); margin-top: var(--dn-space-md); }
+.step-shots { display: flex; align-items: flex-start; gap: var(--dn-space-sm); margin-top: var(--dn-space-md); }
 .step-shots .step-shot { flex: 1; min-width: 0; max-width: 220px; margin-top: 0; }
 /* Show QR code, and a step's code in place: for following along on a computer, so on wide screens only. */
 .guide-actions { display: flex; gap: var(--dn-space-sm); flex-shrink: 0; }

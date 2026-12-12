@@ -124,22 +124,24 @@
   <section class="shared" aria-labelledby="finish">
     <h2 id="finish" class="dn-title">Sign in to SideStore</h2>
     <ol class="dn-body secondary" data-phase="Sign in to SideStore">
-      <li data-phase="Open SideStore" data-unlocks="open-app" data-branch="pairing" data-answers="SideStore opened|It asked for a pairing file">
-        <p>Check that the SideStore tunnel is on in WireGuard (Settings → VPN shows Connected), and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.<span data-only="own"> SideStore should find the pairing file iloader placed. Sometimes it asks for one instead; then the next steps make one.</span></p>
+      <li data-phase="Open SideStore" data-unlocks="open-app" data-branch="pairing" data-answers="Pairing file found|It needs a pairing file">
+        <p>Check that the SideStore tunnel is on in WireGuard (Settings → VPN shows Connected), and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.</p>
         <img class="step-shot" src="guide-shots/06-livecontainer-sidestore.jpg" alt="LiveContainer's My Apps, with the SideStore button circled, right of the + button" width="600" height="440" loading="lazy">
-        <p style="margin-top: var(--dn-space-sm)">SideStore first shows a few setup screens. Tap <strong>Continue</strong> through them, and on the Apple ID screen tap <strong>Set Up Later</strong>, not Sign In: a few settings come before signing in, and they're in the Settings tab, which appears once setup is done.</p>
-        <img class="step-shot" src="guide-shots/06a-set-up-later.jpg" alt="SideStore's Apple ID setup screen, with Set Up Later circled below Continue" width="600" height="1219" loading="lazy">
+        <p style="margin-top: var(--dn-space-sm)">SideStore starts its setup. Tap <strong>Get Started</strong>, and allow what it asks, until you reach the Pairing File screen. A green check with <strong>Pairing file detected and loaded</strong> means it's ready.<span data-only="own"> iloader usually places it for you; if it didn't, the next steps make one.</span></p>
+        <img class="step-shot" src="guide-shots/06c-pairing-file-found.jpg" alt="SideStore's Pairing File setup screen, with a green check and Pairing file detected and loaded" width="600" height="1211" loading="lazy">
         <div class="branch" data-only="own">
           <p style="margin-top: var(--dn-space-sm)">If SideStore asks for a pairing file, make one with idevice_pair:</p>
           <ol class="dn-body secondary" data-phase="Make a pairing file" data-branch-steps="pairing">
             <li>On your computer, download <a class="inline" href="https://github.com/jkcoxson/idevice_pair#installation" target="_blank" rel="noopener">idevice_pair</a> and open it. Keep your iPhone plugged in and unlocked, and choose it at the top.</li>
             <li>Under Pairing file, choose <strong>Remote pairing</strong> and click <strong>Create</strong>. If your iPhone asks to trust the computer, tap <strong>Trust</strong>.<img class="step-shot wide" src="guide-shots/07-idevice-pair.jpg" alt="idevice_pair with Remote pairing chosen, Create, Save to file…, and Validate showing Works" width="600" height="525" loading="lazy"></li>
             <li>Click <strong>Save to file…</strong> and save it. Then AirDrop it to your iPhone and save it to Files. No AirDrop? Drop the file on <a class="inline" href="https://wormhole.app" target="_blank" rel="noopener">wormhole.app</a>, which sends it end-to-end encrypted: scan the QR code it shows with your iPhone, download the file, then delete the link. (Its Send to an app button can say Sent without SideStore finding the file.)</li>
-            <li>Back in SideStore, when it asks for a pairing file, choose the file you saved.</li>
+            <li>Back in SideStore, on the Pairing File screen, choose the file you saved. The green check appears when it's loaded.</li>
           </ol>
         </div>
       </li>
+      <li data-phase="Open SideStore">Tap <strong>Continue</strong> until you reach the Apple ID screen, and tap <strong>Set Up Later</strong>, not Sign In: a few settings come before signing in, and they're in SideStore's Settings tab, which appears once setup is done.<img class="step-shot" src="guide-shots/06a-set-up-later.jpg" alt="SideStore's Apple ID setup screen, with Set Up Later circled below Continue" width="600" height="1219" loading="lazy"></li>
       <li data-phase="Open SideStore" data-unlocks="vpn">In SideStore's <strong>Settings</strong> tab, open <strong>User Customizations</strong>. Under EMProxy &amp; WireGuard, turn on <strong>EMProxy (WireGuard) Server</strong>, and tap <strong>Restart Now</strong>. SideStore closes: open LiveContainer again and tap SideStore. This lets SideStore answer WireGuard's tunnel, which it does only while it's open or refreshing.<span data-only="in-person no-computer"> If SideInstaller is still open, swipe it away in the App Switcher first, since only one app can answer the tunnel at a time.</span><img class="step-shot" src="guide-shots/06b-emproxy-toggle.jpg" alt="User Customizations, EMProxy and WireGuard section, with the EMProxy (WireGuard) Server switch circled" width="600" height="687" loading="lazy"></li>
+      <li data-phase="Open SideStore">Back in SideStore's Settings tab, open <strong>Developer Options</strong>, and under WireGuard Configuration tap <strong>Start EMProxy</strong>. It should say the EMProxy loopback server is running. Without it, signing in can show an error even when it worked.<img class="step-shot" src="guide-shots/13-start-emproxy.jpg" alt="Developer Options, with Start EMProxy circled under WireGuard Configuration and the message Started EMProxy, EMProxy loopback server is running" width="600" height="1178" loading="lazy"></li>
       <li data-branch="signin" data-answers="Sign-in worked|Not signed in yet">
         <p>In SideStore's <strong>Settings</strong> tab, sign in with your Apple Account at the top. On this build of SideStore, sign-in usually fails at first with an error such as 503 or 401, because its default settings are behind Apple's. That's expected: the next steps change a few settings so it works. If sign-in works anyway, you'll skip them.</p>
         <div class="branch">
@@ -153,7 +155,6 @@
           </ol>
         </div>
       </li>
-      <li data-phase="Add DyNotes">In SideStore's Settings tab, open <strong>Developer Options</strong>, and under WireGuard Configuration tap <strong>Start EMProxy</strong>. It should say the EMProxy loopback server is running.<img class="step-shot" src="guide-shots/13-start-emproxy.jpg" alt="Developer Options, with Start EMProxy circled under WireGuard Configuration and the message Started EMProxy, EMProxy loopback server is running" width="600" height="1178" loading="lazy"></li>
       <li data-phase="Add DyNotes" data-unlocks="vpn pairing">With the SideStore tunnel on in WireGuard, in SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
       <li data-phase="Add DyNotes" data-only="in-person">If you set up with me in person, delete SideInstaller now: it's signed with my account and stops opening after 7 days.</li>
     </ol>
