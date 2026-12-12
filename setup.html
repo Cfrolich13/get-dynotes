@@ -20,7 +20,7 @@
   <header style="margin-top: var(--dn-space-lg)">
     <h1 class="dn-title-hero">Set up SideStore</h1>
     <p class="dn-body secondary">SideStore installs apps that aren't on the App Store, signed with your own Apple Account. You set it up once; after that, DyNotes and its updates install from SideStore on your phone.</p>
-    <p class="dn-caption tertiary">These steps follow <a class="inline" href="https://docs.sidestore.io/docs/installation/prerequisites" target="_blank" rel="noopener">SideStore's official docs</a>, plus what I learned setting it up on my own iPhones. Check the docs to verify any step. One change the docs don't have yet: LocalDevVPN left the App Store on December 9, so these steps use sing-box MT in its place.</p>
+    <p class="dn-caption tertiary">These steps follow <a class="inline" href="https://docs.sidestore.io/docs/installation/prerequisites" target="_blank" rel="noopener">SideStore's official docs</a>, plus what I learned setting it up on my own iPhones. Check the docs to verify any step. Two changes the docs don't have yet: LocalDevVPN left the App Store on December 9, and sing-box stopped working for this on December 10, so these steps use WireGuard with SideStore's own settings file.</p>
   </header>
 
   <section aria-labelledby="how">
@@ -65,14 +65,13 @@
 
     <h3 class="dn-label">Steps</h3>
     <ol class="dn-body secondary" data-phase="Set up SideStore">
-      <li data-phase="Before you start">On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/sing-box-mt/id6785326793" target="_blank" rel="noopener">sing-box MT</a> from the App Store. SideStore needs a VPN app that loops its connection back to your phone; sing-box MT stands in for LocalDevVPN, which Apple removed from the App Store on December 9. Open it, tap <strong>Install Network Extension</strong>, and tap <strong>Allow</strong> to add the VPN configuration.<img class="step-shot" src="guide-shots/01a-singbox-extension.jpg" alt="sing-box MT's Dashboard with Install Network Extension circled" width="600" height="544" loading="lazy"></li>
-      <li data-phase="Before you start">On your iPhone, tap the button to add the Loopback profile. Safari asks to open sing-box: tap <strong>Open</strong>. Then tap <strong>Import Remote Profile</strong>, and on the New Profile screen, <strong>Create</strong>.
+      <li data-phase="Before you start">On your iPhone, get <a class="inline" href="https://apps.apple.com/app/wireguard/id1441195209" target="_blank" rel="noopener">WireGuard</a> from the App Store. It's free. SideStore needs a VPN that hands its connection back to your phone; WireGuard does that with SideStore's own settings file, now that LocalDevVPN and sing-box can't.</li>
+      <li data-phase="Before you start">On your iPhone, tap the button to download SideStore.conf, SideStore's own settings for WireGuard. If Safari asks, tap <strong>Download</strong>; it saves the file in Files → Downloads.
         <div class="buttons">
-          <a class="button primary" href="https://intradeus.github.io/http-protocol-redirector?r=sing-box://import-remote-profile?url=https://raw.githubusercontent.com/CelloSerenity/sing-box-MT-loopback/refs/heads/main/local.json%23Loopback"><i class="icon-plus" aria-hidden="true"></i>Add the Loopback profile</a>
+          <a class="button primary" href="SideStore.conf" download="SideStore.conf"><i class="icon-download" aria-hidden="true"></i>Download SideStore.conf</a>
         </div>
-        <div class="here-qr" data-qr-here></div>
-        <img class="step-shot" src="guide-shots/01b-singbox-profile.jpg" alt="sing-box's New Profile screen named Loopback, type Remote, with Create circled" width="600" height="927" loading="lazy"></li>
-      <li data-phase="Before you start">In sing-box, check that the profile is <strong>Loopback</strong>, and tap the play button in the bottom right corner to turn it on. Allow it if iOS asks. It keeps SideStore's connection on your phone; the rest of your traffic goes out as usual.<img class="step-shot" src="guide-shots/01c-singbox-start.jpg" alt="sing-box's Dashboard with the Loopback profile and the play button circled in the bottom right corner" width="600" height="1298" loading="lazy"></li>
+        <div class="here-qr" data-qr-here></div></li>
+      <li data-phase="Before you start">In WireGuard, tap <strong>+</strong>, then <strong>Create from file or archive</strong>, and choose <strong>SideStore.conf</strong> in Downloads. Tap <strong>Allow</strong> when iOS asks to add the VPN configuration. Then turn on the <strong>SideStore</strong> tunnel. Only SideStore's own connection goes through it; the rest of your traffic goes out as usual.</li>
       <li data-phase="Before you start">On your computer, download <a class="inline" href="https://iloader.app" target="_blank" rel="noopener">iloader</a> and open it.</li>
       <li data-phase="Before you start">Plug your iPhone into the computer, unlock it, tap <strong>Trust</strong>, and enter your passcode.<img class="step-shot" src="guide-shots/02-trust-computer.jpg" alt="The iPhone's Trust This Computer? prompt, with Don't Trust and Trust" width="600" height="357" loading="lazy"></li>
       <li>In iloader, sign in with your Apple Account (the email is case-sensitive), choose your iPhone, and choose <strong>LiveContainer + SideStore (Nightly)</strong>. When it's done, unplug.<img class="step-shot wide" src="guide-shots/03-iloader.jpg" alt="iloader with an Apple ID signed in, the iPhone selected, and the installers, including LiveContainer + SideStore (Nightly)" width="600" height="433" loading="lazy"></li>
@@ -88,14 +87,13 @@
 
     <h3 class="dn-label">Steps</h3>
     <ol class="dn-body secondary" data-phase="Set up SideStore">
-      <li data-phase="Before you start">On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/sing-box-mt/id6785326793" target="_blank" rel="noopener">sing-box MT</a> from the App Store. SideStore needs a VPN app that loops its connection back to your phone; sing-box MT stands in for LocalDevVPN, which Apple removed from the App Store on December 9. Open it, tap <strong>Install Network Extension</strong>, and tap <strong>Allow</strong> to add the VPN configuration.<img class="step-shot" src="guide-shots/01a-singbox-extension.jpg" alt="sing-box MT's Dashboard with Install Network Extension circled" width="600" height="544" loading="lazy"></li>
-      <li data-phase="Before you start">On your iPhone, tap the button to add the Loopback profile. Safari asks to open sing-box: tap <strong>Open</strong>. Then tap <strong>Import Remote Profile</strong>, and on the New Profile screen, <strong>Create</strong>.
+      <li data-phase="Before you start">On your iPhone, get <a class="inline" href="https://apps.apple.com/app/wireguard/id1441195209" target="_blank" rel="noopener">WireGuard</a> from the App Store. It's free. SideStore needs a VPN that hands its connection back to your phone; WireGuard does that with SideStore's own settings file, now that LocalDevVPN and sing-box can't.</li>
+      <li data-phase="Before you start">On your iPhone, tap the button to download SideStore.conf, SideStore's own settings for WireGuard. If Safari asks, tap <strong>Download</strong>; it saves the file in Files → Downloads.
         <div class="buttons">
-          <a class="button primary" href="https://intradeus.github.io/http-protocol-redirector?r=sing-box://import-remote-profile?url=https://raw.githubusercontent.com/CelloSerenity/sing-box-MT-loopback/refs/heads/main/local.json%23Loopback"><i class="icon-plus" aria-hidden="true"></i>Add the Loopback profile</a>
+          <a class="button primary" href="SideStore.conf" download="SideStore.conf"><i class="icon-download" aria-hidden="true"></i>Download SideStore.conf</a>
         </div>
-        <div class="here-qr" data-qr-here></div>
-        <img class="step-shot" src="guide-shots/01b-singbox-profile.jpg" alt="sing-box's New Profile screen named Loopback, type Remote, with Create circled" width="600" height="927" loading="lazy"></li>
-      <li data-phase="Before you start">In sing-box, check that the profile is <strong>Loopback</strong>, and tap the play button in the bottom right corner to turn it on. Allow it if iOS asks. It keeps SideStore's connection on your phone; the rest of your traffic goes out as usual.<img class="step-shot" src="guide-shots/01c-singbox-start.jpg" alt="sing-box's Dashboard with the Loopback profile and the play button circled in the bottom right corner" width="600" height="1298" loading="lazy"></li>
+        <div class="here-qr" data-qr-here></div></li>
+      <li data-phase="Before you start">In WireGuard, tap <strong>+</strong>, then <strong>Create from file or archive</strong>, and choose <strong>SideStore.conf</strong> in Downloads. Tap <strong>Allow</strong> when iOS asks to add the VPN configuration. Then turn on the <strong>SideStore</strong> tunnel. Only SideStore's own connection goes through it; the rest of your traffic goes out as usual.</li>
       <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.<img class="step-shot" src="guide-shots/05-developer-mode.jpg" alt="Settings, Developer Mode, with the Developer Mode switch on" width="600" height="497" loading="lazy"></li>
       <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap the Apple Account there (mine), then allow its apps: tap <strong>Allow</strong> (on older iOS, <strong>Trust</strong>).<img class="step-shot" src="guide-shots/04-allow-apps.jpg" alt="The Allow Apps from this developer? prompt, with Allow and Don't Allow" width="600" height="394" loading="lazy"></li>
       <li data-unlocks="open-app vpn pairing">Open <strong>SideInstaller</strong>, choose the remote-pairing file from Files, and install <strong>LiveContainer + SideStore (Nightly)</strong>.</li>
@@ -109,14 +107,13 @@
 
     <h3 class="dn-label">Steps</h3>
     <ol class="dn-body secondary" data-phase="Set up SideStore">
-      <li data-phase="Before you start">On your iPhone, get <a class="inline" href="https://apps.apple.com/us/app/sing-box-mt/id6785326793" target="_blank" rel="noopener">sing-box MT</a> from the App Store. SideStore needs a VPN app that loops its connection back to your phone; sing-box MT stands in for LocalDevVPN, which Apple removed from the App Store on December 9. Open it, tap <strong>Install Network Extension</strong>, and tap <strong>Allow</strong> to add the VPN configuration.<img class="step-shot" src="guide-shots/01a-singbox-extension.jpg" alt="sing-box MT's Dashboard with Install Network Extension circled" width="600" height="544" loading="lazy"></li>
-      <li data-phase="Before you start">On your iPhone, tap the button to add the Loopback profile. Safari asks to open sing-box: tap <strong>Open</strong>. Then tap <strong>Import Remote Profile</strong>, and on the New Profile screen, <strong>Create</strong>.
+      <li data-phase="Before you start">On your iPhone, get <a class="inline" href="https://apps.apple.com/app/wireguard/id1441195209" target="_blank" rel="noopener">WireGuard</a> from the App Store. It's free. SideStore needs a VPN that hands its connection back to your phone; WireGuard does that with SideStore's own settings file, now that LocalDevVPN and sing-box can't.</li>
+      <li data-phase="Before you start">On your iPhone, tap the button to download SideStore.conf, SideStore's own settings for WireGuard. If Safari asks, tap <strong>Download</strong>; it saves the file in Files → Downloads.
         <div class="buttons">
-          <a class="button primary" href="https://intradeus.github.io/http-protocol-redirector?r=sing-box://import-remote-profile?url=https://raw.githubusercontent.com/CelloSerenity/sing-box-MT-loopback/refs/heads/main/local.json%23Loopback"><i class="icon-plus" aria-hidden="true"></i>Add the Loopback profile</a>
+          <a class="button primary" href="SideStore.conf" download="SideStore.conf"><i class="icon-download" aria-hidden="true"></i>Download SideStore.conf</a>
         </div>
-        <div class="here-qr" data-qr-here></div>
-        <img class="step-shot" src="guide-shots/01b-singbox-profile.jpg" alt="sing-box's New Profile screen named Loopback, type Remote, with Create circled" width="600" height="927" loading="lazy"></li>
-      <li data-phase="Before you start">In sing-box, check that the profile is <strong>Loopback</strong>, and tap the play button in the bottom right corner to turn it on. Allow it if iOS asks. It keeps SideStore's connection on your phone; the rest of your traffic goes out as usual.<img class="step-shot" src="guide-shots/01c-singbox-start.jpg" alt="sing-box's Dashboard with the Loopback profile and the play button circled in the bottom right corner" width="600" height="1298" loading="lazy"></li>
+        <div class="here-qr" data-qr-here></div></li>
+      <li data-phase="Before you start">In WireGuard, tap <strong>+</strong>, then <strong>Create from file or archive</strong>, and choose <strong>SideStore.conf</strong> in Downloads. Tap <strong>Allow</strong> when iOS asks to add the VPN configuration. Then turn on the <strong>SideStore</strong> tunnel. Only SideStore's own connection goes through it; the rest of your traffic goes out as usual.</li>
       <li data-unlocks="vpn">Open <a class="inline" href="https://sideinstaller.net" target="_blank" rel="noopener">sideinstaller.net</a> in Safari and follow its steps: sign in with your Apple Account, choose <strong>LiveContainer + SideStore (Nightly)</strong>, and tap Install. When it shows a code, type it into the prompt in Settings.</li>
       <li>Go to Settings → Privacy &amp; Security, scroll to the bottom, and turn on <strong>Developer Mode</strong>. Your iPhone restarts; after it does, tap <strong>Turn On</strong> and enter your passcode.<img class="step-shot" src="guide-shots/05-developer-mode.jpg" alt="Settings, Developer Mode, with the Developer Mode switch on" width="600" height="497" loading="lazy"></li>
       <li>Go to Settings → General → VPN &amp; Device Management. Under Developer App, tap your Apple Account, then allow its apps: tap <strong>Allow</strong> (on older iOS, <strong>Trust</strong>).<img class="step-shot" src="guide-shots/04-allow-apps.jpg" alt="The Allow Apps from this developer? prompt, with Allow and Don't Allow" width="600" height="394" loading="lazy"></li>
@@ -128,7 +125,7 @@
     <h2 id="finish" class="dn-title">Sign in to SideStore</h2>
     <ol class="dn-body secondary" data-phase="Sign in to SideStore">
       <li data-phase="Open SideStore" data-unlocks="open-app" data-branch="pairing" data-answers="SideStore opened|It asked for a pairing file">
-        <p>Check that sing-box is on (Settings → VPN shows Connected), and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.<span data-only="own"> SideStore should find the pairing file iloader placed. Sometimes it asks for one instead; then the next steps make one.</span></p>
+        <p>Check that the SideStore tunnel is on in WireGuard (Settings → VPN shows Connected), and open <strong>LiveContainer</strong>. In its Apps tab, tap the SideStore button in the upper left, to the right of the + button.<span data-only="own"> SideStore should find the pairing file iloader placed. Sometimes it asks for one instead; then the next steps make one.</span></p>
         <img class="step-shot" src="guide-shots/06-livecontainer-sidestore.jpg" alt="LiveContainer's My Apps, with the SideStore button circled, right of the + button" width="600" height="440" loading="lazy">
         <div class="branch" data-only="own">
           <p style="margin-top: var(--dn-space-sm)">If SideStore asks for a pairing file, make one with idevice_pair:</p>
@@ -140,6 +137,7 @@
           </ol>
         </div>
       </li>
+      <li data-phase="Open SideStore" data-unlocks="vpn">In SideStore's <strong>Settings</strong> tab, open <strong>User Customizations</strong>. Under EMProxy &amp; WireGuard, turn on <strong>EMProxy (WireGuard) Server</strong>, and tap <strong>Restart Now</strong>. SideStore closes: open LiveContainer again and tap SideStore. This lets SideStore answer WireGuard's tunnel, which it does only while it's open or refreshing.<span data-only="in-person no-computer"> If SideInstaller is still open, swipe it away in the App Switcher first, since only one app can answer the tunnel at a time.</span></li>
       <li data-branch="signin" data-answers="Sign-in worked|Not signed in yet">
         <p>In SideStore's <strong>Settings</strong> tab, sign in with your Apple Account at the top. On this build of SideStore, sign-in usually fails at first with an error such as 503 or 401, because its default settings are behind Apple's. That's expected: the next steps change a few settings so it works. If sign-in works anyway, you'll skip them.</p>
         <div class="branch">
@@ -153,14 +151,14 @@
           </ol>
         </div>
       </li>
-      <li data-phase="Add DyNotes">In SideStore's Settings tab, open <strong>Connection Config</strong>. Under User Configuration, set <strong>Device IP</strong> to <code>10.7.0.1</code>, leave RemotePair Port empty, and tap <strong>Confirm</strong> in the top right. Active should say Yes. sing-box sends more of your traffic through its tunnel than LocalDevVPN did, and without this SideStore can guess the wrong address and fail with error 54.<img class="step-shot" src="guide-shots/13-connection-config.jpg" alt="SideStore's Connection Config, with Device IP 10.7.0.1 under User Configuration, Active Yes, and Confirm in the top right" width="600" height="1298" loading="lazy"></li>
-      <li data-phase="Add DyNotes" data-unlocks="vpn pairing">With sing-box on, in SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
+      <li data-phase="Add DyNotes">In SideStore's Settings tab, open <strong>Connection Config</strong>. Under User Configuration, set <strong>Device IP</strong> to <code>10.7.0.1</code>, leave RemotePair Port empty, and tap <strong>Confirm</strong> in the top right. Active should say Yes. Without this, SideStore can guess the wrong address and fail with error 54.<img class="step-shot" src="guide-shots/13-connection-config.jpg" alt="SideStore's Connection Config, with Device IP 10.7.0.1 under User Configuration, Active Yes, and Confirm in the top right" width="600" height="1298" loading="lazy"></li>
+      <li data-phase="Add DyNotes" data-unlocks="vpn pairing">With the SideStore tunnel on in WireGuard, in SideStore's My Apps, tap <strong>Refresh All</strong> once, before installing anything. If it asks about a certificate, tap Yes.</li>
       <li data-phase="Add DyNotes" data-only="in-person">If you set up with me in person, delete SideInstaller now: it's signed with my account and stops opening after 7 days.</li>
     </ol>
 
     <h2 id="add" class="dn-title" style="margin-top: var(--dn-space-x5)">Add DyNotes</h2>
     <ol class="dn-body secondary" data-phase="Add DyNotes">
-      <li>With sing-box on, tap the button. If SideStore opens without adding DyNotes, come back and tap it again.
+      <li>With the SideStore tunnel on in WireGuard, tap the button. If SideStore opens without adding DyNotes, come back and tap it again.
         <div class="buttons">
           <a class="button primary" href="sidestore://source?url=https%3A%2F%2Fcfrolich13.github.io%2Fget-dynotes%2Fsource.json"><i class="icon-plus" aria-hidden="true"></i>Add to SideStore</a>
         </div>
@@ -177,13 +175,11 @@
 
     <h2 id="refresh" class="dn-title" style="margin-top: var(--dn-space-x5)">Keep it opening</h2>
     <div data-screen data-phase="Keep it opening">
-    <p class="dn-body secondary">Apps from a free Apple Account stop opening 7 days after they were last signed. A shortcut can refresh them every night: it turns on sing-box with the Loopback profile, waits 5 seconds for it to connect, runs SideStore's Refresh All Apps, waits 30 seconds for the refresh to finish, and turns sing-box off.</p>
-    <div class="buttons">
-      <a class="button primary" href="https://www.icloud.com/shortcuts/5fb22ddcb6ce4b88b3367a1d28fbdbf8" target="_blank" rel="noopener"><i class="icon-download" aria-hidden="true"></i>Get the shortcut</a>
-    </div>
+    <p class="dn-body secondary">Apps from a free Apple Account stop opening 7 days after they were last signed. Once a week or more, turn on the SideStore tunnel in WireGuard, open SideStore, and tap <strong>Refresh All</strong> in My Apps. I'm remaking the shortcut that does this every night for WireGuard; check back here for it.</p>
     </div>
 
-    <div data-screen data-phase="Keep it opening" class="refresh-times">
+    <!-- The shortcut's steps, hidden until its WireGuard version is ready: restore by adding data-screen data-phase="Keep it opening" and removing hidden, with the new link above. -->
+    <div class="refresh-times" hidden>
     <div data-ios="27">
     <h3 class="dn-label">On iOS 27</h3>
     <ol class="dn-body secondary">
@@ -191,9 +187,6 @@
       <li>Under Refresh All Apps, keep <strong>Show When Run</strong> off. If it's on, the refresh can't run while your phone is locked overnight.</li>
       <li>Tap the run button (▶) once yourself, and allow what it asks, so it can run on its own after that.</li>
     </ol>
-    <div class="shots narrow">
-      <img src="refresh-shots/ios27-shortcut.jpg" alt="On iOS 27: a shortcut with the trigger At 4:45 AM, Time of Day, Every Day, Automation on, Notify off, then Start sing-box service with profile Loopback, Wait 5 seconds, Refresh All Apps with Show When Run off, Wait 30 seconds, Stop sing-box service" width="600" height="1463" loading="lazy">
-    </div>
     </div>
 
     <div data-ios="26" data-only="own in-person">
@@ -215,7 +208,7 @@
     <div class="guide-only finish" data-screen data-phase="You did it!" data-next="Back to DyNotes">
       <p class="dn-title-large">DyNotes is yours.</p>
       <p class="dn-body secondary">That was a lot of steps, and you got through every one. Open DyNotes, tap record, and say something.</p>
-      <p class="dn-caption tertiary">If it ever stops opening, turn on sing-box, open SideStore, and tap Refresh All in My Apps.</p>
+      <p class="dn-caption tertiary">If it ever stops opening, turn on the SideStore tunnel in WireGuard, open SideStore, and tap Refresh All in My Apps.</p>
       <h3 class="dn-label" id="updates">Hear about updates</h3>
       <p class="dn-body secondary">Sideloaded apps don't update themselves. Leave your email, and I'll only email you about major updates, once a week at most. You'll confirm by email first, and every email has an unsubscribe link.</p>
       <form class="signup" id="signup" action="https://app.kit.com/forms/10287007/subscriptions" method="post">
@@ -241,7 +234,7 @@
     </details>
     <details data-help="vpn">
       <summary class="dn-label">Installs or refreshes fail, or error 54<i class="icon-chevron-down" aria-hidden="true"></i></summary>
-      <p class="dn-body secondary">Turn on sing-box with the Loopback profile, check that SideStore's Settings → Connection Config has Device IP set to <code>10.7.0.1</code>, be on Wi-Fi, and turn off any ad or DNS blocker. If SideStore asks for a pairing file again, as after changing your passcode, make a new one (below).</p>
+      <p class="dn-body secondary">Turn on the SideStore tunnel in WireGuard, and check two settings in SideStore: User Customizations → <strong>EMProxy (WireGuard) Server</strong> is on, and Connection Config has Device IP set to <code>10.7.0.1</code>. Only one app can answer the tunnel at a time, so swipe SideInstaller away if it's open. Be on Wi-Fi (WireGuard's tunnel stops without it), and turn off any ad or DNS blocker. If SideStore asks for a pairing file again, as after changing your passcode, make a new one (below).</p>
     </details>
     <details data-help="pairing">
       <summary class="dn-label">“Invalid pairing file”<i class="icon-chevron-down" aria-hidden="true"></i></summary>
